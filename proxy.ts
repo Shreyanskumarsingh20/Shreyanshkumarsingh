@@ -21,7 +21,7 @@ import { negotiate } from "@/lib/negotiate";
 // are only observed here, then passed straight through.
 
 function mdTarget(pathname: string) {
-  const p = pathname === "/" ? "" : pathname.replace(/\/+$/, "");
+  const p = pathname === "/" ? "/index" : pathname.replace(/\/+$/, "");
   return `/md${p}`;
 }
 

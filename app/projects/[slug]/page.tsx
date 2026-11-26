@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageShell from "@/components/site/PageShell";
 import JsonLd from "@/components/JsonLd";
+import ProductWalkthrough from "@/components/projects/ProductWalkthrough";
+import ProductScreenGallery from "@/components/projects/ProductScreenGallery";
 import { PROJECTS, projectBySlug, projectHref, projectImage } from "@/lib/projects";
 import { CASE_STUDIES, caseStudyBySlug } from "@/lib/case-studies";
 import { RESEARCH_CASES } from "@/lib/research";
@@ -46,12 +48,16 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   const relatedNotes = NOTES.filter((n) => n.project === slug);
   const idx = PROJECTS.indexOf(p);
   const others = [1, 2, 3].map((k) => PROJECTS[(idx + k) % PROJECTS.length]);
+  const displayName = p.name === p.name.toUpperCase() ? titleCase(p.name) : p.name;
   const crumbs = [
     { name: "Home", path: "/" },
     { name: "Projects", path: "/projects" },
-    { name: p.name === p.name.toUpperCase() ? titleCase(p.name) : p.name, path },
+    { name: displayName, path },
   ];
   const repo = cs.links?.find((l) => l.href.includes("github.com"));
+  const isProductShowcase = Boolean(cs.howItWorks?.length || cs.gallery);
+  let sectionNo = 0;
+  const nextSection = () => String(++sectionNo).padStart(2, "0");
 
   const jsonLd = graph(
     {
@@ -94,7 +100,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
       <article>
         <header className="pg-hero shell shell--page">
           <p className="pg-kicker mono rise now">
-            Case study · {p.domain} · {p.ref}
+            {isProductShowcase ? "Product portfolio" : "Case study"} · {p.domain} · {p.ref}
           </p>
           <h1 className="pg-h1 rise now" style={{ animationDelay: "60ms" }}>
             {cs.h1}
@@ -141,9 +147,27 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           </dl>
         </section>
 
+        {cs.howItWorks && cs.howItWorks.length > 0 && (
+          <section className="pg-section shell shell--page" id="how-it-works">
+            <h2 className="pg-h2 rise">
+              <small>{nextSection()} — WALKTHROUGH</small>How {displayName} works
+            </h2>
+            <ProductWalkthrough steps={cs.howItWorks} accent={p.accent} />
+          </section>
+        )}
+
+        {cs.gallery && cs.gallery.items.length > 0 && (
+          <section className="pg-section shell shell--page" id="screens">
+            <h2 className="pg-h2 rise">
+              <small>{nextSection()} — PRODUCT SCREENS</small>Inside {displayName}
+            </h2>
+            <ProductScreenGallery gallery={cs.gallery} accent={p.accent} />
+          </section>
+        )}
+
         <section className="pg-section shell shell--page">
           <h2 className="pg-h2 rise">
-            <small>01</small>The problem it solves
+            <small>{nextSection()}</small>The problem it solves
           </h2>
           <div className="pg-prose">
             {cs.problem.map((t) => (
@@ -154,7 +178,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
         <section className="pg-section shell shell--page">
           <h2 className="pg-h2 rise">
-            <small>02</small>What he built
+            <small>{nextSection()}</small>What he built
           </h2>
           <div className="pg-cards">
             {cs.built.map((b, i) => (
@@ -168,7 +192,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
         <section className="pg-section shell shell--page">
           <h2 className="pg-h2 rise">
-            <small>03 — THE HARDEST DECISION</small>
+            <small>{nextSection()} — THE HARDEST DECISION</small>
             {cs.decision.title}
           </h2>
           <div className="pg-prose">
@@ -180,7 +204,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
         <section className="pg-section shell shell--page">
           <h2 className="pg-h2 rise">
-            <small>04</small>The result
+            <small>{nextSection()}</small>The result
           </h2>
           <div className="pg-prose">
             {cs.result.map((t) => (
@@ -278,5 +302,6 @@ function titleCase(s: string) {
     .replace(/\bAi\b/g, "AI")
     .replace(/\bVaultiq\b/g, "VaultIQ")
     .replace(/\bHallogenai\b/g, "HallogenAI")
+    .replace(/\bTrackmyhappiness\b/g, "TrackMyHappiness")
     .replace(/'S\b/g, "'s");
 }

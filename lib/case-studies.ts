@@ -8,6 +8,31 @@
 // isn't linked until it's renamed. HallogenAI and Revuelto are private
 // repositories, so their write-ups stay at the level the site already states.
 
+export type ProductScreen = {
+  img: string;
+  alt: string;
+  title: string;
+  cap: string;
+  w: number;
+  h: number;
+};
+
+export type HowItWorksStep = {
+  step: string;
+  title: string;
+  summary: string;
+  detail: string;
+  badge?: string;
+  screen?: { img: string; alt: string; label: string; w: number; h: number };
+};
+
+export type ProductGallery = {
+  label: string;
+  count: string;
+  caption: string;
+  items: ProductScreen[];
+};
+
 export type CaseStudy = {
   slug: string;
   /** <title> — ~50–65 chars, primary phrase first */
@@ -19,6 +44,10 @@ export type CaseStudy = {
   question: string;
   /** 1–2 sentence direct answer, shown first */
   tldr: string;
+  /** optional interactive product walkthrough ("How it works") */
+  howItWorks?: HowItWorksStep[];
+  /** optional multi-screen app gallery with lightbox */
+  gallery?: ProductGallery;
   problem: string[];
   built: { title: string; body: string }[];
   decision: { title: string; body: string[] };
@@ -34,6 +63,213 @@ export type CaseStudy = {
 const U = "2026-10-08";
 
 export const CASE_STUDIES: CaseStudy[] = [
+  {
+    slug: "track-my-happiness",
+    title: "TrackMyHappiness — Global Parcel Tracker (Mobile & Web)",
+    description:
+      "TrackMyHappiness by Shreyansh Kumar Singh: a cross-platform global parcel tracker with Smart Paste AWB parsing, $0 live tracking and noise-filtered alerts.",
+    h1: "TrackMyHappiness: global parcel tracking that tells you what's coming",
+    question: "How do you track worldwide parcels across couriers with $0 subscriptions and zero alert noise?",
+    tldr:
+      "TrackMyHappiness lets you drop any worldwide AWB — or paste an entire SMS, WhatsApp forward or order email — and turns cryptic carrier scans into a visual 5-step global journey led by what is actually inside the box. It runs on a pluggable 6-engine backend that defaults to $0 keyless live tracking, mutes routine sorting-hub chatter, and ships from one React Native + Expo codebase to Android APK and Vercel web.",
+    howItWorks: [
+      {
+        step: "01",
+        title: "Paste a messy SMS, WhatsApp forward, email — or drop a bare AWB",
+        summary:
+          "Smart Paste strips URLs, scores candidate tracking numbers, and extracts the AWB, store, item title, category emoji and ETA in one tap.",
+        detail:
+          "Instead of copying codes out of emails by hand, the parser prioritizes explicitly labeled AWBs (score 100), matches standardized global patterns like UPS 1Z and UPU S10 international post (95), penalizes phone numbers and order IDs, and matches 31 merchants across 10 item categories.",
+        badge: "Smart Paste · 31 merchants · 10 categories",
+        screen: {
+          img: "/shots/trackmyhappiness/smart-paste.png",
+          alt: "TrackMyHappiness Smart Paste extracting AWB 7829401532, DHL Express, Amazon and Sony WH-1000XM5 Headphones from a pasted shipping message",
+          label: "Smart Paste auto-extraction",
+          w: 780,
+          h: 1688,
+        },
+      },
+      {
+        step: "02",
+        title: "Auto-detect the global courier, origin country and route",
+        summary:
+          "Carrier detection resolves 22+ international and Indian couriers plus UPU S10 postal codes across 22 countries with zero manual dropdown hunting.",
+        detail:
+          "Format rules catch UPS, UPU S10 suffixes (JP, CN, US, GB, DE, IN and 16 more), DHL, FedEx, USPS, YunExpress, Cainiao, SF Express, 4PX, Blue Dart, Delhivery, Ekart and DTDC — falling back to message-context keywords and numeric length heuristics, with a one-tap manual override.",
+        badge: "22+ couriers · UPU S10 (22 countries)",
+        screen: {
+          img: "/shots/trackmyhappiness/dashboard.png",
+          alt: "TrackMyHappiness What's Coming dashboard showing KPI counters, customs alert banner and global parcel cards",
+          label: "What's Coming dashboard",
+          w: 780,
+          h: 1688,
+        },
+      },
+      {
+        step: "03",
+        title: "Sync through pluggable $0-first global tracking engines",
+        summary:
+          "Six backend adapters behind one interface — starting with $0 keyless live tracking out of the box and scaling cleanly to webhooks.",
+        detail:
+          "Free Live Direct parses live Japan Post and Cainiao/China cross-border scans with zero API keys (plus an optional free DHL Developer key and 1-tap official carrier links for CAPTCHA-gated couriers). Add a free WhereParcel key for ~200 couriers (1,000 trackings/month) or switch to 17TRACK, Ship24 or TrackingMore webhooks anytime.",
+        badge: "6 engines · $0 default · Postgres / SQLite",
+        screen: {
+          img: "/shots/trackmyhappiness/settings.png",
+          alt: "TrackMyHappiness Tracking and Alerts settings showing $0 Free Live Direct, WhereParcel Free Tier and collapsible paid aggregators",
+          label: "$0 Tracking Engine selector",
+          w: 780,
+          h: 1688,
+        },
+      },
+      {
+        step: "04",
+        title: "Normalize scans and mute noisy sorting-hub chatter",
+        summary:
+          "A rule-based milestone classifier maps raw carrier jargon into 5 stages and 3 severity tiers — critical, important and minor.",
+        detail:
+          "Routine transit scans stay logged in the full timeline as minor activity while cryptic phrases like 'Departure from inward office of exchange' become plain-English KEY UPDATES ('Cleared Customs — moving toward local delivery'). Users can filter any timeline or inbox to Important Only.",
+        badge: "5 stages · 3 severity tiers · plain English",
+        screen: {
+          img: "/shots/trackmyhappiness/timeline.png",
+          alt: "TrackMyHappiness Tracking Timeline highlighting Key Updates for Out for Delivery and Cleared Customs above routine transit scans",
+          label: "Milestone-classified timeline",
+          w: 780,
+          h: 1688,
+        },
+      },
+      {
+        step: "05",
+        title: "Follow the 5-step journey and get item-first push alerts",
+        summary:
+          "Background polling watches active parcels even when the app is closed and dispatches Expo push alerts that lead with what's inside.",
+        detail:
+          "Instead of 'Tracking 7829401532 updated', alerts read 'Out for Delivery: Sony WH-1000XM5 Headphones'. Vercel Cron runs daily on Hobby while an optional GitHub Actions workflow polls every 30 minutes at $0, syncing live across Android APK (EAS) and Expo Web.",
+        badge: "Android APK + Expo Web · Background Polling",
+        screen: {
+          img: "/shots/trackmyhappiness/updates.png",
+          alt: "TrackMyHappiness Important Updates inbox showing unread item-led milestone alerts for sneakers, keyboard and headphones",
+          label: "Important Updates inbox",
+          w: 780,
+          h: 1688,
+        },
+      },
+    ],
+    gallery: {
+      label: "Live App Screens",
+      count: "6 screens · captured off the running app",
+      caption:
+        "Every screen below was captured live from TrackMyHappiness running its own Express + SQLite backend and Expo UI — click any phone frame to inspect full size.",
+      items: [
+        {
+          img: "/shots/trackmyhappiness/dashboard.png",
+          alt: "TrackMyHappiness What's Coming home dashboard with On the way, Out today and Delivered counters, customs banner and parcel cards",
+          title: "What's Coming Dashboard",
+          cap: "KPI strip, customs attention banner, search/filter pills and item-led parcel cards with 5-step progress bars.",
+          w: 780,
+          h: 1688,
+        },
+        {
+          img: "/shots/trackmyhappiness/smart-paste.png",
+          alt: "TrackMyHappiness Smart Paste screen extracting AWB, carrier, store and item name from a shipping SMS",
+          title: "Smart Paste & Drop AWB",
+          cap: "Paste any SMS, WhatsApp forward or order email — auto-extracts AWB, courier, store, item title and emoji.",
+          w: 780,
+          h: 1688,
+        },
+        {
+          img: "/shots/trackmyhappiness/parcel-detail.png",
+          alt: "TrackMyHappiness Parcel Journey view for Sony WH-1000XM5 Headphones traveling from Japan to India via DHL Express",
+          title: "5-Step Parcel Journey",
+          cap: "Origin-to-destination route, 5-stage progress bar, personal note, 1-tap AWB copy and official carrier fallback.",
+          w: 780,
+          h: 1688,
+        },
+        {
+          img: "/shots/trackmyhappiness/timeline.png",
+          alt: "TrackMyHappiness Tracking Timeline distinguishing Key Updates from routine in-transit hub scans",
+          title: "Milestone-Classified Timeline",
+          cap: "Translates raw courier jargon into plain English with KEY UPDATE tags and an All / Important toggle.",
+          w: 780,
+          h: 1688,
+        },
+        {
+          img: "/shots/trackmyhappiness/updates.png",
+          alt: "TrackMyHappiness Important Updates inbox listing unread milestone alerts by item name and emoji",
+          title: "Important Updates Inbox",
+          cap: "Unread milestone feed naming the item, store and location — routine warehouse scans muted automatically.",
+          w: 780,
+          h: 1688,
+        },
+        {
+          img: "/shots/trackmyhappiness/settings.png",
+          alt: "TrackMyHappiness Settings screen showing $0 Free Live Direct, WhereParcel Free Tier and notification rule filters",
+          title: "$0 Tracking Engines & Rules",
+          cap: "Switch between Free Live Direct, WhereParcel (1,000/mo free), enterprise webhooks and per-milestone alert toggles.",
+          w: 780,
+          h: 1688,
+        },
+      ],
+    },
+    problem: [
+      "Ordering across international and local stores quickly turns into a scatter of WhatsApp forwards, SMS alerts and email confirmations — each carrying a cryptic tracking code from a different courier. When a ping finally arrives, it usually says a tracking number changed status at an unfamiliar sorting facility, leaving you guessing what is inside the box and whether you actually need to act.",
+      "Most third-party parcel trackers either lock multi-carrier sync behind a monthly subscription or spam push notifications for every routine warehouse scan. TrackMyHappiness was built to solve both at once: lead every screen and alert with what is coming, mute routine sorting-hub noise, and stay genuinely usable at $0/month.",
+    ],
+    built: [
+      {
+        title: "Smart Paste parser & global carrier auto-detector",
+        body: "Paste a raw SMS, WhatsApp forward or order email into one box: smartPaste.ts strips URLs, scores AWB candidates (preferring labeled tracking IDs, UPS 1Z and UPU S10 codes while penalizing phone and order numbers), identifies 31 known merchants, infers 10 item categories with tailored emojis and parses natural ETA dates. carrierDetector.ts resolves 22+ global and Indian couriers plus 22 UPU S10 country codes.",
+      },
+      {
+        title: "Six pluggable tracking engines ($0-first architecture)",
+        body: "TrackerService talks to a uniform TrackingProvider interface with six adapters: Free Live Direct (keyless Japan Post HTML parser + Cainiao cross-border JSON parser + optional free DHL Developer key + 1-tap official carrier links), WhereParcel (free 1,000 trackings/month across ~200 couriers), 17TRACK, Ship24, TrackingMore (with webhook ingestion) and a built-in Global Simulator for instant milestone walkthroughs.",
+      },
+      {
+        title: "Milestone classifier & noise-filtered alert inbox",
+        body: "milestoneClassifier.ts inspects every raw courier event and assigns a normalized stage (ordered, transit, customs, out for delivery, delivered, exception) plus an importance tier (critical, important, minor). Routine sorting-hub scans stay out of push alerts by default while customs holds, international arrivals, out-for-delivery scans and delivery exceptions trigger item-named notifications.",
+      },
+      {
+        title: "Dual-storage full-stack backend on Vercel ($0 stack)",
+        body: "An Express + TypeScript API validated with Zod automatically selects PostgreSQL (Neon serverless) when DATABASE_URL is present and falls back to Node's built-in SQLite locally — zero native C++ build toolchains required. Deployed as a single Vercel project serving the Expo Web bundle from CDN and /api/* as a serverless function, paired with Vercel Cron and an optional 30-minute GitHub Actions poller.",
+      },
+      {
+        title: "Single React Native + Expo codebase for Android APK & Web",
+        body: "Expo 58 + Expo Router powers both the installable Android APK (built via EAS with real Expo push notifications and custom adaptive icon) and the responsive web app — featuring the What's Coming dashboard, inline item editing, mute/archive controls, 1-tap AWB copy and an interactive milestone simulator.",
+      },
+    ],
+    decision: {
+      title: "Make $0 live tracking and noise filtering the default, not paid tiers",
+      body: [
+        "Building a parcel tracker around a paid aggregator API is the fast shortcut — and the fastest way to build an app nobody keeps running for their own orders. TrackMyHappiness flips the integration order: Free Live Direct is the zero-config default, combining direct keyless parsing for Japan Post and Cainiao with pre-filled official courier links for CAPTCHA-gated sites, while automatically upgrading to WhereParcel's free 1,000/month tier or enterprise webhooks the moment a key is added in Settings.",
+        "The same discipline applies to storage and notifications: switching seamlessly between built-in Node SQLite (local dev) and Neon PostgreSQL (Vercel serverless) keeps the whole stack runnable locally with one command and hostable at $0, while strict milestone classification ensures every push notification earns the interruption.",
+      ],
+    },
+    result: [
+      "A live, end-to-end personal product shipped across Android APK (Expo EAS) and Vercel Web — backed by automated backend tests, clean TypeScript checks on both mobile and server, and zero recurring infrastructure cost.",
+      "It sits at the top of THE RANGE because it combines product craft (item-first UX, zero-friction Smart Paste) with pragmatic systems engineering (pluggable providers, dual SQLite/Postgres persistence, and serverless background polling).",
+    ],
+    facts: [
+      ["Platforms", "Android APK (Expo EAS) · Expo Web (Vercel CDN) · iOS (Expo Go)"],
+      ["Tracking engines", "6 pluggable adapters — Free Live Direct ($0), WhereParcel (1K/mo free), 17TRACK, Ship24, TrackingMore, Simulator"],
+      ["Carrier detection", "22+ global & Indian couriers + UPU S10 across 22 countries"],
+      ["Smart Paste", "31 merchants · 10 item categories · scored AWB extraction"],
+      ["Persistence & polling", "PostgreSQL (Neon) or built-in Node SQLite · Vercel Cron + 30-min GitHub Actions poller"],
+      ["Stack", "React Native · Expo 58 · Expo Router · TypeScript · Express · PostgreSQL · SQLite · Zod"],
+    ],
+    links: [
+      { label: "Open live app", href: "https://track-my-happiness.vercel.app" },
+      { label: "Source on GitHub", href: "https://github.com/Shreyanskumarsingh20/TrackMyHappiness" },
+    ],
+    status: "Live on Vercel (Web) and installable Android APK via Expo EAS. Open source on GitHub.",
+    keywords: [
+      "TrackMyHappiness",
+      "global parcel tracker",
+      "React Native Expo parcel tracker",
+      "AWB carrier auto-detection",
+      "Smart Paste SMS parser",
+      "full-stack Expo Vercel Postgres",
+    ],
+    updated: "2026-11-26",
+  },
   {
     slug: "sarthi-rag-banking-copilot",
     title: "Sarthi — RAG Relationship-Manager Copilot for Banking",

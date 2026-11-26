@@ -45,7 +45,7 @@ function home(): Doc {
   return {
     title: `${PERSON.name} — AI & Full-Stack Engineer, Pune`,
     description: SUMMARY,
-    updated: "2026-10-08",
+    updated: "2026-11-26",
     body: [
       `# ${PERSON.name} — ${PERSON.jobTitle}`,
       "",
@@ -54,11 +54,11 @@ function home(): Doc {
       "## Start here",
       "",
       `- [About](${abs("/about")}) — profile, key facts, timeline`,
-      `- [Projects](${abs("/projects")}) — nine case studies`,
+      `- [Projects](${abs("/projects")}) — ten case studies`,
       `- [Experience](${abs("/experience")}) — RamanByte, since January 2023`,
       `- [Skills](${abs("/skills")}) · [FAQ](${abs("/faq")}) · [Contact](${abs("/contact")})`,
       "",
-      "## Projects (THE RANGE) — nine case studies",
+      "## Projects (THE RANGE) — ten case studies",
       "",
       ...PROJECTS.map((p) => `- [${caseStudyBySlug(p.slug)?.h1 ?? p.name}](${abs(projectHref(p.slug))}) — ${p.line}`),
       "",
@@ -220,8 +220,8 @@ function privacy(): Doc {
 function projects(): Doc {
   return {
     title: `Projects — ${PERSON.name}`,
-    description: "Nine projects, each with a case study.",
-    updated: "2026-10-08",
+    description: "Ten projects, each with a case study.",
+    updated: "2026-11-26",
     body: [
       `# Projects by ${PERSON.name} — AI & full-stack case studies`,
       "",
@@ -250,6 +250,13 @@ function project(slug: string): Doc | null {
       "",
       ...c.facts.map(([k, v]) => `- **${k}:** ${v}`),
       "",
+      ...(c.howItWorks?.length
+        ? [
+            "## How it works",
+            "",
+            ...c.howItWorks.flatMap((s) => [`### ${s.step}. ${s.title}`, "", s.summary, "", s.detail, ""]),
+          ]
+        : []),
       "## The problem it solves",
       "",
       ...c.problem.flatMap((t) => [t, ""]),

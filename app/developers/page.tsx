@@ -11,7 +11,7 @@ import { graph, coreNodes, pageNode } from "@/lib/jsonld";
 // spec, the MCP server and the markdown views. Linked from the footer on
 // every page (including the home page) and from llms.txt.
 
-const UPDATED = "2026-10-10";
+const UPDATED = "2026-11-26";
 const TITLE = "Developer API — Shreyansh Kumar Singh, AI & Full-Stack Engineer";
 const DESCRIPTION =
   "Read-only JSON API, OpenAPI 3.1 spec and MCP server for the portfolio of Shreyansh Kumar Singh, AI & full-stack engineer. No key needed.";
@@ -69,7 +69,7 @@ export default function DevelopersPage() {
         </h1>
         <p className="pg-lede rise now" style={{ animationDelay: "120ms" }}>
           <b>Structured, first-party facts about Shreyansh Kumar Singh, AI &amp; full-stack engineer</b> — his profile,
-          nine project case studies, experience, skills, technical notes and FAQ answers — as a read-only JSON API with
+          ten project case studies, experience, skills, technical notes and FAQ answers — as a read-only JSON API with
           an OpenAPI 3.1 spec, an MCP server for AI agents, and a markdown view of every page. No key, no sign-up.
         </p>
         <div className="pg-cta">

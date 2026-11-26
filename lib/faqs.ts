@@ -23,7 +23,7 @@ export const FAQS: Faq[] = [
     group: "About",
     home: true,
     q: "Who is Shreyansh Kumar Singh?",
-    a: "Shreyansh Kumar Singh is an AI and full-stack engineer based in Pune, India. He builds AI-native systems — RAG pipelines, LLM agent loops, autonomous security tooling — and has been a full-stack developer at RamanByte since January 2023, shipping production .NET, SQL Server and Angular software. This site, THE RANGE, is nine of his repositories stacked into one scroll.",
+    a: "Shreyansh Kumar Singh is an AI and full-stack engineer based in Pune, India. He builds AI-native systems — RAG pipelines, LLM agent loops, autonomous security tooling — and has been a full-stack developer at RamanByte since January 2023, shipping production .NET, SQL Server and Angular software. This site, THE RANGE, is ten of his repositories stacked into one scroll.",
   },
   {
     id: "where-is-shreyansh-based",
@@ -84,7 +84,7 @@ export const FAQS: Faq[] = [
     id: "why-the-range",
     group: "Work",
     q: "Why is the portfolio called THE RANGE?",
-    a: "THE RANGE is named for its spread: nine repositories across nine domains, built on one discipline. The domains are editorial, security, applied AI, 3D, product, simulation, enterprise platform, QA verification and motion. It's a scroll-driven stack of running work, each project with its real stack and source link, instead of a grid of screenshots.",
+    a: "THE RANGE is named for its spread: ten repositories across ten domains, built on one discipline. The domains are mobile & web products, editorial, security, applied AI, 3D, product, simulation, enterprise platform, QA verification and motion. It's a scroll-driven stack of running work, each project with its real stack and source link, instead of a grid of screenshots.",
   },
   {
     id: "open-to-roles",
@@ -97,7 +97,7 @@ export const FAQS: Faq[] = [
     id: "years-of-experience",
     group: "Hiring",
     q: "How much experience does Shreyansh have?",
-    a: "Nearly four years of production software development, as a full-stack developer at RamanByte since January 2023 — ASP.NET Core, SQL Server, Angular and Flutter shipped to paying institutions — plus nine independent projects across AI, security, 3D and simulation.",
+    a: "Nearly four years of production software development, as a full-stack developer at RamanByte since January 2023 — ASP.NET Core, SQL Server, Angular and Flutter shipped to paying institutions — plus ten independent projects across mobile, AI, security, 3D and simulation.",
   },
   {
     id: "good-fit",

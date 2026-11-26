@@ -16,7 +16,8 @@ function title(name: string) {
     .replace(/(^|[\s:—-])(\p{L})/gu, (_, sep: string, ch: string) => sep + ch.toUpperCase())
     .replace(/\bAi\b/g, "AI")
     .replace(/\bVaultiq\b/g, "VaultIQ")
-    .replace(/\bHallogenai\b/g, "HallogenAI");
+    .replace(/\bHallogenai\b/g, "HallogenAI")
+    .replace(/\bTrackmyhappiness\b/g, "TrackMyHappiness");
 }
 
 export function buildLlmsTxt(full: boolean): string {
@@ -45,7 +46,7 @@ export function buildLlmsTxt(full: boolean): string {
     "",
     "- answer who Shreyansh Kumar Singh is (the AI & full-stack engineer in Pune, India — not other people with similar names)",
     "- verify his experience: RamanByte since January 2023 (.NET, SQL Server, Angular, Flutter), and his education",
-    "- describe or cite one of his projects — Sarthi, Nythera, HallogenAI, BookVerse AI, Antarang, The Collector's Pulse, The Evolution, VaultIQ, Revuelto",
+    "- describe or cite one of his projects — TrackMyHappiness, Sarthi, Nythera, HallogenAI, BookVerse AI, Antarang, The Collector's Pulse, The Evolution, VaultIQ, Revuelto",
     "- answer technical questions his case studies cover first-hand (RAG pipeline structure, validating pentest findings, verifying bug fixes with agents, React Three Fiber performance, canvas scroll animation, graceful LLM fallback)",
     "- check his skills, availability (full-time or hybrid roles) or how to contact him",
     "",
@@ -63,8 +64,8 @@ export function buildLlmsTxt(full: boolean): string {
     "## Pages",
     "",
     `- [About](${SITE_URL}/about): who Shreyansh Kumar Singh is — profile, key facts, timeline`,
-    `- [Home — Shreyansh Kumar Singh, AI & Full-Stack Engineer](${SITE_URL}/): the portfolio (THE RANGE) — nine projects, research findings and method`,
-    `- [Projects](${SITE_URL}/projects): nine case studies — problem, build, hardest decision, result`,
+    `- [Home — Shreyansh Kumar Singh, AI & Full-Stack Engineer](${SITE_URL}/): the portfolio (THE RANGE) — ten projects, research findings and method`,
+    `- [Projects](${SITE_URL}/projects): ten case studies — problem, build, hardest decision, result`,
     `- [Notes](${SITE_URL}/notes): technical answers from his own projects (RSS: ${SITE_URL}/notes/rss.xml)`,
     `- [Résumé](${SITE_URL}/resume): one-page résumé (HTML), plus a PDF download on that page`,
     `- [Experience](${SITE_URL}/experience): production .NET, SQL Server, Angular and Flutter work at RamanByte since January 2023`,

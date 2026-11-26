@@ -67,7 +67,7 @@ export default async function Hero() {
             I build AI products that hold up in production — RAG pipelines,
             LLM agents and autonomous security tools — on nearly four years of
             shipping .NET, SQL Server and Angular software at RamanByte. Below
-            are nine of my projects, each with screenshots and a written case
+            are ten of my projects, each with screenshots and a written case
             study.
           </p>
           <div className="hero-cta rise now" style={{ animationDelay: "180ms" }}>
@@ -103,7 +103,7 @@ export default async function Hero() {
           <div className="shell">
             <div className="row">
               <div className="cell">
-                <div className="v mono">9</div>
+                <div className="v mono">10</div>
                 <div className="k label">Repositories shipped</div>
               </div>
               <div className="cell">

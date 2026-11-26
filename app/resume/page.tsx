@@ -13,7 +13,7 @@ import { graph, coreNodes, pageNode } from "@/lib/jsonld";
 // confirmed (RamanByte only; Sarthi without the bank's name; no phone in the
 // HTML — it's on /contact and in the PDF, which is served noindex).
 
-const UPDATED = "2026-10-08";
+const UPDATED = "2026-11-26";
 const TITLE = "Résumé — Shreyansh Kumar Singh, AI & Full-Stack Engineer";
 const DESCRIPTION =
   "Résumé of Shreyansh Kumar Singh, AI & full-stack engineer at RamanByte since 2023: ASP.NET Core, Angular, Flutter, SQL Server, RAG. PDF download.";
@@ -40,7 +40,7 @@ const SKILLS: [string, string][] = [
   ["Languages", "C#, TypeScript, JavaScript, Python, Dart, SQL, HTML, CSS/SCSS"],
   ["Back end", "ASP.NET Core 8, ASP.NET Web API, REST APIs, Entity Framework Core, Clean Architecture, SignalR, FastAPI, Pydantic, SQLAlchemy"],
   ["Front end", "Angular 16–18 (RxJS, Signals, Reactive Forms, Angular Material), React 19, Next.js, Tailwind CSS, Bootstrap 5"],
-  ["Mobile", "Flutter, Dart, flutter_bloc, go_router, Firebase SDK, Google Maps SDK"],
+  ["Mobile", "React Native, Expo, Expo Router, Flutter, Dart, flutter_bloc, go_router, Firebase SDK, Google Maps SDK"],
   ["Databases", "SQL Server, PostgreSQL, Redis, Supabase, Neon, Prisma, Drizzle"],
   ["AI / ML", "RAG pipelines, embeddings and vector retrieval, LLM agent loops, Groq, Gemini, Ollama, OCR (Tesseract)"],
   ["Cloud & DevOps", "Microsoft Azure (App Service, Static Web Apps), AWS S3, Firebase / Google Cloud, GitHub Actions, Docker, Git, k6"],

@@ -1,6 +1,6 @@
 import { repo } from "@/lib/site";
 
-// THE RANGE — the nine project cards. Every field traces back to the
+// THE RANGE — the ten project cards. Every field traces back to the
 // project's own real repository/design tokens (see RESEARCH.md /
 // CHANGELOG.md for provenance) — nothing here is invented.
 
@@ -68,6 +68,31 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     n: "01",
+    slug: "track-my-happiness",
+    name: "TRACKMYHAPPINESS",
+    ref: "2611.MOB.10",
+    domain: "MOBILE & WEB",
+    domColor: "gold",
+    accent: "#14B8A6",
+    line: "Drop any worldwide AWB — or paste an SMS, WhatsApp forward or order email — and get human-readable milestone alerts across global couriers at $0/month.",
+    figs: [
+      ["$0", "Live tracking tier"],
+      ["6", "Pluggable tracking engines"],
+      ["22+", "Auto-detected global couriers"],
+    ],
+    stack: ["React Native", "Expo", "TypeScript", "Express", "PostgreSQL", "SQLite"],
+    url: repo("TrackMyHappiness"),
+    art: {
+      kind: "scrollable",
+      chromeLabel: "track-my-happiness.vercel.app — live global tracker",
+      img: "/shots/trackmyhappiness-real.png",
+      alt: "TrackMyHappiness live 'What's Coming' dashboard showing three international parcels with 5-step progress bars, customs alert banner and KPI strip",
+      w: 900,
+      h: 1357,
+    },
+  },
+  {
+    n: "02",
     slug: "collectors-pulse-ai-newsroom",
     name: "THE COLLECTOR'S PULSE",
     ref: "2606.EDT.06",
@@ -92,7 +117,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    n: "02",
+    n: "03",
     slug: "nythera-ai-penetration-testing-agent",
     name: "NYTHERA",
     ref: "2607.SEC.02",
@@ -117,7 +142,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    n: "03",
+    n: "04",
     slug: "sarthi-rag-banking-copilot",
     name: "SARTHI",
     ref: "2607.AI.03",
@@ -145,7 +170,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    n: "04",
+    n: "05",
     slug: "antarang-3d-art-museum-react-three-fiber",
     name: "ANTARANG",
     ref: "2607.SPT.04",
@@ -174,7 +199,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    n: "05",
+    n: "06",
     slug: "bookverse-ai-book-summaries",
     name: "BOOKVERSE AI",
     ref: "2607.PRD.05",
@@ -199,7 +224,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    n: "06",
+    n: "07",
     slug: "the-evolution-physics-simulators",
     name: "THE EVOLUTION",
     ref: "2607.SIM.01",
@@ -254,7 +279,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    n: "07",
+    n: "08",
     slug: "vaultiq-dotnet-angular-clean-architecture",
     name: "VAULTIQ",
     ref: "2606.PLT.07",
@@ -279,7 +304,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    n: "08",
+    n: "09",
     slug: "hallogenai-multi-agent-bug-fix-verification",
     name: "HALLOGENAI",
     ref: "2607.VER.08",
@@ -311,7 +336,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    n: "09",
+    n: "10",
     slug: "revuelto-scroll-canvas-animation",
     name: "REVUELTO: ASSEMBLED",
     ref: "2609.MOT.09",

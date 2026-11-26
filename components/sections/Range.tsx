@@ -25,7 +25,7 @@ export default function Range() {
       <div className="range-intro shell">
         <h2 className="rise">Projects</h2>
         <p className="rise measure" style={{ transitionDelay: "60ms" }}>
-          Nine AI and full-stack projects by Shreyansh Kumar Singh — THE
+          Ten AI and full-stack projects by Shreyansh Kumar Singh — THE
           RANGE. Every repository below is real: the reference numbers are derived
           from commit dates (<span className="mono">YYMM.CODE.serial</span>),
           not invented. Keep scrolling — each project pins to the top of the

@@ -72,6 +72,11 @@ export const SKILL_GROUPS: SkillGroup[] = [
         detail: "Agent back ends and security tooling.",
         evidence: [pj("hallogenai-multi-agent-bug-fix-verification", "HallogenAI"), pj("nythera-ai-penetration-testing-agent", "Nythera")],
       },
+      {
+        name: "Node.js · Express · Zod",
+        detail: "Pluggable tracking API, webhook receivers and dual SQLite/Postgres persistence.",
+        evidence: [pj("track-my-happiness", "TrackMyHappiness")],
+      },
       { name: "REST API design", detail: "Typed contracts shared between API and client models." },
     ],
   },
@@ -115,8 +120,13 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: "mobile",
     title: "Mobile",
-    summary: "Flutter clients on the same .NET back ends.",
+    summary: "Flutter and React Native / Expo clients shipped to real phones and the web.",
     skills: [
+      {
+        name: "React Native · Expo · Expo Router",
+        detail: "Cross-platform Android APK (EAS) and Expo Web global parcel tracker with push notifications.",
+        evidence: [pj("track-my-happiness", "TrackMyHappiness")],
+      },
       {
         name: "Flutter · Dart · flutter_bloc · go_router",
         detail: "Seller and buyer marketplace apps; a multi-tenant request-tracking app.",

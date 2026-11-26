@@ -12,17 +12,17 @@ import { EXPERIENCE_CASES } from "@/lib/experience";
 // teaches it to ignore the field. changefreq/priority are omitted because
 // Google ignores both. Bump a date here when that page's content changes.
 const UPDATED = {
-  home: "2026-10-08",
-  about: "2026-10-08",
+  home: "2026-11-26",
+  about: "2026-11-26",
   experience: "2026-10-08",
-  skills: "2026-10-08",
-  faq: "2026-10-08",
+  skills: "2026-11-26",
+  faq: "2026-11-26",
   contact: "2026-10-08",
   privacy: "2026-10-10",
-  projects: "2026-10-08",
+  projects: "2026-11-26",
   notes: "2026-10-08",
-  resume: "2026-10-08",
-  developers: "2026-10-10",
+  resume: "2026-11-26",
+  developers: "2026-11-26",
 } as const;
 
 function projectImages(): string[] {
@@ -71,10 +71,12 @@ export function sitemapEntries(): SitemapEntry[] {
     ...CASE_STUDIES.map((cs) => {
       const p = projectBySlug(cs.slug);
       const img = p ? projectImage(p) : null;
+      const galleryImgs = cs.gallery ? cs.gallery.items.map((it) => `${SITE_URL}${it.img}`) : [];
+      const imgs = [...(img ? [`${SITE_URL}${img.src}`] : []), ...galleryImgs];
       return {
         url: `${SITE_URL}${projectHref(cs.slug)}`,
         lastModified: cs.updated,
-        ...(img ? { images: [`${SITE_URL}${img.src}`] } : {}),
+        ...(imgs.length ? { images: imgs } : {}),
       };
     }),
   ];
