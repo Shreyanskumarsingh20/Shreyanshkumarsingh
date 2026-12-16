@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageTitle } from "@/components/apex/Lettering";
 import Image from "next/image";
 import Link from "next/link";
 import PageShell from "@/components/site/PageShell";
@@ -51,7 +52,7 @@ export default function ContactPage() {
           <div>
             <p className="pg-kicker mono rise now">Contact</p>
             <h1 className="pg-h1 rise now" style={{ animationDelay: "60ms" }}>
-              Contact Shreyansh Kumar Singh
+              <PageTitle title="Let's talk">Contact Shreyansh Kumar Singh</PageTitle>
               <br />
               <span className="dim">AI &amp; Full-Stack Engineer</span>
             </h1>

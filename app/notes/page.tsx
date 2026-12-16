@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageTitle } from "@/components/apex/Lettering";
 import Link from "next/link";
 import PageShell from "@/components/site/PageShell";
 import JsonLd from "@/components/JsonLd";
@@ -55,7 +56,7 @@ export default function NotesPage() {
       <section className="pg-hero shell shell--page">
         <p className="pg-kicker mono rise now">Notes</p>
         <h1 className="pg-h1 rise now" style={{ animationDelay: "60ms" }}>
-          Technical notes by Shreyansh Kumar Singh
+          <PageTitle title="Notes">Technical notes by Shreyansh Kumar Singh</PageTitle>
           <br />
           <span className="dim">AI &amp; full-stack engineering</span>
         </h1>

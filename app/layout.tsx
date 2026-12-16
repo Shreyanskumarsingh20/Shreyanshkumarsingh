@@ -2,6 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Beau_Rivage, Italianno } from "next/font/google";
 import "./globals.css";
 import "./pages.css";
+import "./apex.css";
+import "./apex-home.css";
+import "./apex-pages.css";
+import "./apex-product.css";
 import Script from "next/script";
 import SmoothScroll from "@/components/SmoothScroll";
 import Beacon from "@/components/beacon/Beacon";
@@ -19,7 +23,7 @@ const inter = Inter({
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: "variable",
   variable: "--font-jetbrains-mono",
   display: "swap",
 });
@@ -93,6 +97,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${inter.variable} ${jetbrainsMono.variable} ${beauRivage.variable} ${italianno.variable}`}
     >
       <head>
@@ -101,7 +106,10 @@ export default function RootLayout({
             from landing a fresh load partway down the page. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `if ("scrollRestoration" in history) history.scrollRestoration = "manual";`,
+            __html: `if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+              try {
+                if (localStorage.getItem("range-design") === "v2") document.documentElement.dataset.design = "v2";
+              } catch {}`,
           }}
         />
         {/* Google Analytics 4, on by default (disclosed on /privacy). A plain

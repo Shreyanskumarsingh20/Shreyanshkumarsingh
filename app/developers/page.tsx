@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageTitle } from "@/components/apex/Lettering";
 import Link from "next/link";
 import PageShell from "@/components/site/PageShell";
 import JsonLd from "@/components/JsonLd";
@@ -63,7 +64,7 @@ export default function DevelopersPage() {
       <section className="pg-hero shell shell--page">
         <p className="pg-kicker mono rise now">Developers</p>
         <h1 className="pg-h1 rise now" style={{ animationDelay: "60ms" }}>
-          Developer API
+          <PageTitle title="Developer API">Developer API</PageTitle>
           <br />
           <span className="dim">for Shreyansh Kumar Singh&apos;s portfolio</span>
         </h1>

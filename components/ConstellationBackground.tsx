@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useApex } from "@/components/apex/VersionSwitch";
 
 /**
  * A fixed starfield canvas behind the whole page — verbatim port of the
@@ -10,8 +11,10 @@ import { useEffect, useRef } from "react";
  */
 export default function ConstellationBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const apex = useApex();
 
   useEffect(() => {
+    if (apex || document.documentElement.dataset.design === "v2") return;
     const canvas = canvasRef.current;
     if (!canvas || !canvas.getContext) return;
     const ctx = canvas.getContext("2d");
@@ -87,7 +90,7 @@ export default function ConstellationBackground() {
       window.removeEventListener("resize", resize);
       cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [apex]);
 
   return <canvas ref={canvasRef} id="constellation" aria-hidden="true" />;
 }

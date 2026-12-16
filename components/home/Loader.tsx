@@ -12,6 +12,10 @@ export default function Loader() {
   const [done, setDone] = useState(false);
 
   useLayoutEffect(() => {
+    if (document.documentElement.dataset.design === "v2") {
+      const frame = requestAnimationFrame(() => setDone(true));
+      return () => cancelAnimationFrame(frame);
+    }
     const loader = document.getElementById("loader");
     if (!loader) return;
     // body starts scrollable on hydration (no server-rendered "loading"

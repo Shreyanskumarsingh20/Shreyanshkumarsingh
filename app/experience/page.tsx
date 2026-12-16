@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageTitle } from "@/components/apex/Lettering";
 import Link from "next/link";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
@@ -101,7 +102,7 @@ export default function ExperiencePage() {
             EXPERIENCE
           </p>
           <h1 className="exp-h1 rise now" style={{ animationDelay: "60ms" }}>
-            Shreyansh Kumar Singh
+            <PageTitle title="Experience">Shreyansh Kumar Singh</PageTitle>
             <br />
             <span className="dim">Full-stack at RamanByte</span>
           </h1>

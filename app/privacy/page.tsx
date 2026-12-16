@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageTitle } from "@/components/apex/Lettering";
 import Link from "next/link";
 import PageShell from "@/components/site/PageShell";
 import JsonLd from "@/components/JsonLd";
@@ -11,7 +12,7 @@ import { graph, coreNodes, pageNode } from "@/lib/jsonld";
 // Keep this page true to what the code does. If analytics or any third-party
 // request is added, update it in the same change.
 
-const UPDATED = "2026-10-08";
+const UPDATED = "2026-12-16";
 const TITLE = "Privacy Policy — Shreyansh Kumar Singh";
 const DESCRIPTION =
   "How Shreyansh Kumar Singh's site handles visitor data: Google Analytics, Microsoft Clarity and a visit log, no ads, and how to switch them off.";
@@ -39,7 +40,7 @@ export default function PrivacyPage() {
       <section className="pg-hero shell shell--page">
         <p className="pg-kicker mono rise now">Privacy</p>
         <h1 className="pg-h1 rise now" style={{ animationDelay: "60ms" }}>
-          Privacy policy
+          <PageTitle title="Privacy policy">Privacy policy</PageTitle>
         </h1>
         <p className="pg-lede rise now" style={{ animationDelay: "120ms" }}>
           {ANALYTICS_CONFIGURED ? (
@@ -83,7 +84,8 @@ export default function PrivacyPage() {
             <li>
               <b>Browser storage.</b> The home page remembers, for the current tab (sessionStorage), that you&apos;ve
               seen the intro animation. The visit log below keeps the current visit in sessionStorage and a visit
-              counter in localStorage, so a return visit can be recognised as one.
+              counter in localStorage, so a return visit can be recognised as one. When you switch designs,
+              this browser stores your V1 or V2 preference in localStorage.
             </li>
             <li>
               <b>Everything is self-hosted</b> — fonts, images, videos and the physics simulators load from this

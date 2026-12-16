@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageShell from "@/components/site/PageShell";
+import ApexRevuelto from "@/components/apex/ApexRevuelto";
+import Wave from "@/components/apex/Wave";
 import JsonLd from "@/components/JsonLd";
 import ProductWalkthrough from "@/components/projects/ProductWalkthrough";
 import ProductScreenGallery from "@/components/projects/ProductScreenGallery";
@@ -97,7 +99,9 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   return (
     <PageShell current="/projects" crumbs={crumbs}>
       <JsonLd data={jsonLd} />
+      {p.slug === "revuelto-scroll-canvas-animation" && <ApexRevuelto />}
       <article>
+        {p.slug === "revuelto-scroll-canvas-animation" && <Wave returning />}
         <header className="pg-hero shell shell--page">
           <p className="pg-kicker mono rise now">
             {isProductShowcase ? "Product portfolio" : "Case study"} · {p.domain} · {p.ref}

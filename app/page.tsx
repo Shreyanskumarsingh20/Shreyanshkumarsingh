@@ -110,8 +110,10 @@ export default function HomePage() {
 
       <main id="main">
         <Hero />
-        <Build />
-        <Range />
+        <div className="ax-workflow">
+          <Build />
+          <Range />
+        </div>
         <Research />
         <Method />
         <Philosophy />

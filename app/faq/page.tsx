@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageTitle } from "@/components/apex/Lettering";
 import Link from "next/link";
 import PageShell from "@/components/site/PageShell";
 import JsonLd from "@/components/JsonLd";
@@ -55,7 +56,7 @@ export default function FaqPage() {
       <section className="pg-hero shell shell--page">
         <p className="pg-kicker mono rise now">FAQ</p>
         <h1 className="pg-h1 rise now" style={{ animationDelay: "60ms" }}>
-          Questions about Shreyansh Kumar Singh
+          <PageTitle title="FAQ">Questions about Shreyansh Kumar Singh</PageTitle>
           <br />
           <span className="dim">AI &amp; Full-Stack Engineer</span>
         </h1>

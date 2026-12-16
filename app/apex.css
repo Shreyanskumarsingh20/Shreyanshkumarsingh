@@ -1,0 +1,284 @@
+/* V1 owns the default document, including printing. V2 is selected before paint. */
+.ax-track, .ax-pin, .ax-workflow { display: contents; }
+html:not([data-design="v2"]) .apex-only { display: none !important; }
+.version-switch {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-width: 44px;
+  height: 36px;
+  padding-inline: 9px;
+  border-radius: 9px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color .25s, background .25s;
+}
+.version-switch:hover { color: #111; background: var(--gold); }
+@media (max-width: 1240px) {
+  .cmdk-trigger .cmdk-label { display: none; }
+  .topbar--site .topbar-right, .topbar--site .topbar-nav { gap: 12px; }
+}
+@media (max-width: 520px) {
+  .topbar--site .topbar-right { gap: 7px; }
+  .topbar--site .topbar-id { gap: 7px; font-size: 11px; letter-spacing: 0; }
+  .topbar-id .classic-only { text-overflow: ellipsis; overflow: hidden; }
+  .topbar--site { gap: 6px; padding-inline: 12px; }
+}
+@media print {
+  .version-switch, .apex-only { display: none !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-new(root) { animation: ax-shift .65s cubic-bezier(.7,0,.15,1) both; }
+  ::view-transition-old(root) { animation: none; }
+}
+@keyframes ax-shift {
+  from { clip-path: polygon(108% 0,108% 0,100% 100%,100% 100%); }
+  to { clip-path: polygon(0 0,108% 0,100% 100%,-10% 100%); }
+}
+@keyframes ax-letter { from { transform: translateY(110%); } }
+@keyframes ax-up { from { opacity: 0; transform: translateY(24px); } }
+@keyframes ax-scan { from { transform: translateY(-110%); } to { transform: translateY(210%); } }
+
+@media screen {
+  html[data-design="v2"] {
+    --black: #090a0b;
+    --iron: #131416;
+    --charcoal: #1b1c1e;
+    --gold: #ffb620;
+    --gold-dark: #ffcc5f;
+    --steel: #bec0c3;
+    --line: #ffffff28;
+    --edge: 5.2vw;
+    --mast: clamp(76px,6.6vw,106px);
+    --cut: polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);
+    --code: var(--font-jetbrains-mono),monospace;
+    --display: var(--font-inter),Arial,sans-serif;
+
+    & #main { overflow-x: clip; }
+    & .classic-only, & .loader, & .hero-video, & .hero-video-overlay, & .hero-grid,
+    & .footer-video, & .telemetry-video, & .telemetry-video-overlay,
+    & .concept-note, & .scroll-cue, & .hud, & #fieldBg { display: none !important; }
+    & .shell { --gutter: var(--edge); --shell-max: max(94vw, 1440px); }
+    & .apex-type { display: block; width: 100%; height: auto; overflow: hidden; }
+    & .ax-label {
+      font: 600 clamp(10px,.77vw,15px)/1.35 var(--code);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+    & .ax-stripe, & .hero-h1 .hero-role, & .pg-kicker {
+      display: flex;
+      align-items: center;
+      gap: 1.3em;
+      &::before {
+        content: "";
+        display: inline-block;
+        flex: none;
+        width: .24em;
+        height: 1em;
+        transform: skew(-21deg);
+        background: var(--gold);
+        box-shadow: .4em 0 var(--gold), .8em 0 var(--gold);
+        margin: 0 .9em 0 .08em;
+      }
+    }
+    & .btn {
+      min-height: clamp(48px,3.9vw,66px);
+      padding-inline: clamp(18px,1.7vw,32px);
+      border-radius: 0;
+      opacity: 1;
+      font-size: clamp(14px,1.06vw,19px);
+      text-transform: none;
+      letter-spacing: -.035em;
+      transition: background .3s, border-color .3s, color .3s;
+    }
+    & .btn-gold, & .ax-case { clip-path: var(--cut); }
+    & .btn-ghost:hover { color: var(--gold); border-color: currentColor; }
+    & .ax-arrow { font-size: 1.55em; font-weight: 300; line-height: 1; transition: transform .4s var(--ease); }
+    & .btn:hover .ax-arrow { transform: translateY(4px); }
+
+    /* The masthead and its reading-progress rule are shared by every route. */
+    & .topbar {
+      top: 0;
+      left: 0;
+      transform: none;
+      width: 100%;
+      height: var(--mast);
+      padding-inline: var(--edge);
+      background: linear-gradient(#030405bd,transparent);
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      backdrop-filter: none;
+      transition: height .4s, background-color .4s;
+      &::before, &::after { content: ""; position: absolute; bottom: 0; height: 1px; background: var(--line); inset-inline: var(--edge); }
+      &::after { inset-inline: 0; background: var(--gold); height: 2px; transform-origin: left; transform: scaleX(var(--read,0)); }
+      &.ax-moving { height: min(70px,var(--mast)); background-color: #0a0b0ced; backdrop-filter: blur(15px); }
+      & .topbar-id { gap: 1.15vw; }
+      & .topbar-mark { width: clamp(36px,3.45vw,58px); height: auto; }
+      & .topbar-id .apex-only { display: block; width: clamp(99px,8.35vw,156px); border-left: 1px solid #ffffff59; padding: 4px 0 4px 1.2vw; }
+      & .topbar-right { gap: clamp(12px,1.45vw,25px); }
+      & .topbar-nav { gap: clamp(16px,1.9vw,39px); }
+      & .topbar-nav a, & .site-menu-list a {
+        font: 580 clamp(14px,1.04vw,19px)/1.3 var(--display);
+        text-transform: none;
+        color: #e8e8e8;
+        letter-spacing: -.035em;
+        position: relative;
+      }
+      & .topbar-nav a:not(.topbar-cta)::after {
+        content: ""; position: absolute; inset: auto 0 -9px; height: 2px;
+        background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease);
+      }
+      & .topbar-nav a:is(:hover,[aria-current])::after { transform: scaleX(1); }
+      & .topbar-nav .topbar-cta {
+        color: white !important;
+        padding: .7em 1.15em;
+        border: 1px solid #ffffffa8;
+        margin-left: 2.4vw;
+        &::after { content: "↗"; margin-left: .8em; font-weight: 400; }
+        &:hover { color: #111 !important; background: white; }
+      }
+      & .version-switch { border-radius: 0; border-color: #ffb62099; height: 38px; }
+      & .cmdk-trigger { border: none; background: none; padding: 0; }
+      & .cmdk-trigger kbd { font-size: 14px; background: none; padding: 0; color: white; border: none; }
+      & .cmdk-label { display: none; }
+      & .site-menu summary { border: none; width: 32px; gap: 6px; }
+      & .site-menu summary span { width: 25px; }
+      & .site-menu summary span:last-child { display: none; }
+      & .site-menu-list { border-radius: 0; clip-path: var(--cut); max-height: 78svh; overflow-y: auto; }
+    }
+
+    /* Shared pin and wave. The track gives the panel behind the seam one
+       viewport of travel without changing the next section's document offset. */
+    & .hero { display: block; padding: 0; overflow: visible; background: var(--black); }
+    & .ax-track { display: block; }
+    & .ax-pin {
+      --height: max(100svh,690px);
+      --travel: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: var(--height);
+      isolation: isolate;
+      overflow: hidden;
+      background: #070809;
+    }
+    & .ax-incoming { position: relative; }
+    & .ax-surface { position: relative; background: var(--black); }
+    & .ax-wave {
+      position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+      color: var(--gold); z-index: 2; filter: drop-shadow(0 3px 9px #ff9800aa);
+    }
+    & .ax-return {
+      position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%;
+      height: min(18svh,19vw); z-index: 12; pointer-events: none;
+      color: var(--black);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      & .ax-track::after { content: ""; display: block; height: 100svh; }
+      & .ax-pin { position: sticky; top: min(0px,100svh - var(--height)); }
+      & .ax-incoming { margin-top: -100svh; }
+      & .ax-pin .apex-type path { animation: ax-letter .84s var(--ease) backwards; }
+      & .ax-pin .shell, & .ax-base, & .ax-frame {
+        opacity: calc(1 - var(--travel) * 1.1);
+        translate: 0 calc(var(--travel) * -13vh);
+      }
+      & .ax-frame { scale: calc(1 + var(--travel) * .13); }
+      & .ax-cinema { transform: scale(calc(1 + var(--travel) * .24)); transform-origin: 78% 44%; }
+    }
+
+    /* Home */
+    & .ax-cinema, & .ax-cinema::after, & .ax-driver { position: absolute; inset: 0; pointer-events: none; }
+    & .ax-cinema { z-index: -1; overflow: hidden; }
+    & .ax-driver {
+      inset: 0 -6% 0 6%;
+      background: url(/apex/driver.webp) 54% 50% / cover no-repeat;
+      mask-image: linear-gradient(90deg,transparent,black 14%);
+      transform: scale(1.035) translate3d(var(--dx,0px), var(--dy,0px),0);
+      transition: transform .75s var(--ease);
+    }
+    & .ax-cinema::after {
+      content: "";
+      background: linear-gradient(90deg,#06070988,#09080822 38%,transparent 58%),linear-gradient(0deg,#08090aee,transparent 27%,transparent 85%,#0006);
+    }
+    & #fieldHero { opacity: .22; }
+    & .ax-pin:has(.field-hud.on,.field-over.on) {
+      & #fieldHero { opacity: 1; }
+      & .ax-cinema { opacity: .18; }
+      & .shell, & .ax-base { visibility: hidden; }
+    }
+    & .field-hint {
+      top: auto; bottom: calc(3.45vh + 25px); left: calc(var(--edge) + 185px); right: auto;
+      border: none; padding: 0 0 0 34px; border-left: 1px solid #ffffff40; border-radius: 0;
+      height: 38px; background: none; text-transform: uppercase; color: white;
+      & .apex-only { display: flex; align-items: center; gap: 12px; }
+      & svg, &:hover { color: var(--gold); }
+    }
+    & .ax-pin > .shell { max-width: none; padding-bottom: 2vh; }
+    & .hero-eyebrow { margin: 0 0 clamp(18px,2vw,3.5vh); }
+    & .ax-status {
+      color: #e1e1e1;
+      display: flex;
+      align-items: center;
+      gap: 1.2em;
+      &::before { content: ""; width: .7em; height: .7em; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px #ffb62025,0 0 16px #ffb620ad; }
+      & i { height: 1em; width: 1px; background: #ffffff52; }
+    }
+    & .hero h1.hero-h1 { text-transform: none; }
+    & .ax-name { display: block; width: min(46.55vw,80vh); margin-left: -.27vw; }
+    & .ax-name .apex-type { height: min(8.55vw,14.45vh); }
+    & .ax-name .apex-type:first-of-type { width: 90.6%; margin-bottom: .65vw; }
+    & .hero-h1 .hero-role {
+      color: #f6f6f6;
+      margin-top: min(2.1vw,3.35vh);
+      font-size: clamp(23px,min(2.05vw,3.55vh),44px);
+      font-weight: 570;
+      letter-spacing: -.052em;
+      gap: .55em;
+      &::before { font-size: .87em; }
+    }
+    & .hero p.thesis {
+      font: 450 clamp(16px,min(1.22vw,2.1vh),26px)/1.47 var(--display);
+      letter-spacing: -.025em;
+      color: #c8c8c9;
+      text-shadow: none;
+      max-width: 23em;
+      margin-top: min(1.35vw,2.3vh);
+    }
+    & .hero-cta {
+      align-items: center; gap: 2.3vw; margin-top: min(2.25vw,3.65vh);
+      & .btn-gold { gap: 2.75vw; }
+      & .btn-ghost {
+        padding: 0; border: 0;
+        &::before {
+          content: ""; width: 2.9em; height: 2.9em; border: 2px solid #0a0a0a;
+          border-radius: 50%; box-shadow: 0 0 0 1px #ffffff80; filter: grayscale(1);
+          background: url(/images/shreyansh-kumar-singh-portrait.jpg) center 32% / cover;
+        }
+        &::after { content: "↗"; margin-left: .26em; font-weight: 350; }
+      }
+    }
+    & .ax-base {
+      position: absolute; inset: auto var(--edge) 3.45vh;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    & .ax-scroll { display: flex; align-items: center; gap: 13px; position: relative; color: #adadb0; text-decoration: none; overflow: hidden; }
+    & .ax-scroll::before { content: ""; width: 1px; height: 36px; background: #ffffff44; }
+    & .ax-scroll::after { content: ""; position: absolute; top: 0; left: 0; height: 55%; width: 1px; background: var(--gold); animation: ax-scan 2.3s ease-in-out infinite; }
+    & .ax-feature {
+      display: flex; align-items: center; padding: 9px 20px 9px 9px; gap: 1.16em;
+      text-decoration: none; background: #131313d9; border: 1px solid #ffffff4a;
+      font-size: clamp(15px,1.1vw,23px); font-weight: 580; letter-spacing: -.045em;
+      transition: background .3s, border-color .3s;
+      & .ax-thumb { display: block; width: 7em; height: 68px; background: url(/apex/car.webp) center / cover; }
+      & small { color: var(--gold); display: block; font-size: .62em; margin-bottom: .5em; }
+      & .ax-arrow { margin-left: .62em; }
+      &:hover { border-color: var(--gold); background: #171717; }
+      &:hover .ax-arrow { transform: translate(3px,-3px); }
+    }
+  }
+}

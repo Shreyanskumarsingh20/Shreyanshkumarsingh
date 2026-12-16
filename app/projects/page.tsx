@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageTitle } from "@/components/apex/Lettering";
 import Image from "next/image";
 import Link from "next/link";
 import PageShell from "@/components/site/PageShell";
@@ -58,7 +59,7 @@ export default function ProjectsPage() {
       <section className="pg-hero shell shell--page">
         <p className="pg-kicker mono rise now">Projects</p>
         <h1 className="pg-h1 rise now" style={{ animationDelay: "60ms" }}>
-          Projects by Shreyansh Kumar Singh
+          <PageTitle title="Projects">Projects by Shreyansh Kumar Singh</PageTitle>
           <br />
           <span className="dim">AI &amp; full-stack case studies</span>
         </h1>

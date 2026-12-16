@@ -10,6 +10,13 @@ export function setLenis(l: Lenis | null) {
   instance = l;
 }
 
+/** Synchronise the window and Lenis when scrubbing or switching layouts. */
+export function scrollToPosition(top: number, remeasure = false) {
+  if (remeasure) instance?.resize();
+  if (instance) instance.scrollTo(top, { immediate: true });
+  else window.scrollTo({ top, behavior: "instant" });
+}
+
 /** Smooth-scrolls to an element; falls back to native scrolling when Lenis
  *  is off (reduced motion) or not mounted yet. */
 export function scrollToElement(el: HTMLElement) {

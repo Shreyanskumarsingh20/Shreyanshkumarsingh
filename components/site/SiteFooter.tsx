@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Lettering from "@/components/apex/Lettering";
 import { FOOTER_NAV } from "@/lib/nav";
 import { PERSON, GITHUB_USER } from "@/lib/site";
 import BgVideo from "@/components/BgVideo";
@@ -20,8 +21,10 @@ export default function SiteFooter({ page = false }: { page?: boolean }) {
       <div className="footer-video-overlay" aria-hidden="true"></div>
       <div className={page ? "shell shell--page" : "shell"}>
         <h2 className="rise">
-          Work with Shreyansh Kumar Singh
-          <span className="foot-h2-role">AI &amp; Full-Stack Engineer, Pune</span>
+          <span className="classic-only">Work with Shreyansh Kumar Singh
+            <span className="foot-h2-role">AI &amp; Full-Stack Engineer, Pune</span>
+          </span>
+          <span className="apex-only ax-talk"><span className="sr-only">Let’s talk</span><Lettering text="Let's talk" /></span>
         </h2>
         <p className="measure rise foot-lede" style={{ transitionDelay: "60ms" }}>
           Call, WhatsApp or email Shreyansh directly — he reads everything himself. Based in Pune, India, and open to

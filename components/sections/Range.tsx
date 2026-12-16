@@ -5,6 +5,8 @@ import type { CSSVarStyle } from "@/lib/css-vars";
 import { onColor } from "@/lib/color";
 import { projectHref } from "@/lib/projects";
 import Link from "next/link";
+import Lettering from "@/components/apex/Lettering";
+import { caseStudyBySlug } from "@/lib/case-studies";
 
 /**
  * THE RANGE — sticky-stacking cards. The stacking mechanic itself is pure
@@ -23,8 +25,13 @@ export default function Range() {
   return (
     <div className="range-wrap">
       <div className="range-intro shell">
-        <h2 className="rise">Projects</h2>
-        <p className="rise measure" style={{ transitionDelay: "60ms" }}>
+        <div className="apex-only ax-label ax-stripe">02　 /　 Selected work</div>
+        <h2 className="rise">
+          <span className="classic-only">Projects</span>
+          <span className="apex-only"><span className="sr-only">Projects</span><Lettering text="Projects" /></span>
+        </h2>
+        <Link className="apex-only ax-index" href="/projects">Project index ↗</Link>
+        <p className="classic-only rise measure" style={{ transitionDelay: "60ms" }}>
           Ten AI and full-stack projects by Shreyansh Kumar Singh — THE
           RANGE. Every repository below is real: the reference numbers are derived
           from commit dates (<span className="mono">YYMM.CODE.serial</span>),
@@ -36,6 +43,7 @@ export default function Range() {
       <div className="stack" id="range">
         {PROJECTS.map((p, i) => {
           const caseHref = caseHrefByProject[p.name];
+          const displayName = caseStudyBySlug(p.slug)?.h1.split(/: | — /)[0] ?? p.name;
           return (
             <article
               key={p.n}
@@ -53,7 +61,10 @@ export default function Range() {
                     <span className="stack-domain">{p.domain}</span>
                     <span className="stack-ref mono">{p.ref}</span>
                   </div>
-                  <h3 className="stack-title">{p.name}</h3>
+                  <h3 className="stack-title">
+                    <span className="classic-only">{p.name}</span>
+                    <span className="apex-only">{displayName}</span>
+                  </h3>
                   <p className="stack-line">{p.line}</p>
                   <div className="stack-badges">
                     {p.figs.map(([v, k]) => (
@@ -81,7 +92,7 @@ export default function Range() {
                         Research case →
                       </a>
                     )}
-                    <Link className="btn btn-ghost" href={projectHref(p.slug)}>
+                    <Link className="btn btn-ghost ax-case" href={projectHref(p.slug)}>
                       Case study →
                     </Link>
                     {/* the original pop-up summary, kept as a quick preview */}
@@ -90,7 +101,7 @@ export default function Range() {
                     </button>
                   </div>
                 </div>
-                <div className="stack-right">
+                <div className="stack-right" data-number={p.n}>
                   <ProjectCardArt project={p} />
                 </div>
               </div>

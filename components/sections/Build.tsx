@@ -1,4 +1,7 @@
 import { BUILD_CHAPTERS, BUILD_ICONS } from "@/lib/build-chapters";
+import BuildStages from "@/components/apex/BuildStages";
+import Lettering from "@/components/apex/Lettering";
+import Wave from "@/components/apex/Wave";
 
 /**
  * THE BUILD — an illustrated origin story in six chapters, between Hero and
@@ -10,6 +13,25 @@ import { BUILD_CHAPTERS, BUILD_ICONS } from "@/lib/build-chapters";
 export default function Build() {
   return (
     <section className="build-wrap" id="build">
+      <Wave returning />
+      <div className="apex-only ax-build shell">
+        <div>
+          <div className="ax-label ax-stripe">03　 /　 How I work</div>
+          <h2><span className="sr-only">The build</span><Lettering text="The build" /></h2>
+        </div>
+        <BuildStages>
+          {BUILD_CHAPTERS.map((c) => (
+            <div key={c.no}>
+              <svg viewBox="0 0 120 120" fill="none" aria-hidden="true"
+                dangerouslySetInnerHTML={{ __html: BUILD_ICONS[c.no] }} />
+              <h3>{c.title}</h3>
+              <p>{c.lines.join(" ")}</p>
+              {c.pipeline && <p className="mono">{c.pipeline.join(" → ")}</p>}
+              <strong>{c.emph}</strong>
+            </div>
+          ))}
+        </BuildStages>
+      </div>
       <div className="build-grid" aria-hidden="true"></div>
       <div className="shell" style={{ position: "relative" }}>
         <div className="build-intro">

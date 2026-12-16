@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useApex } from "@/components/apex/VersionSwitch";
 
 type Props = {
   /** base name under /public/media: {name}-1280.mp4, {name}-720.mp4, {name}-poster.webp */
@@ -24,10 +25,11 @@ type Props = {
  */
 export default function BgVideo({ name, className }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
+  const apex = useApex();
 
   useEffect(() => {
     const v = ref.current;
-    if (!v) return;
+    if (!v || apex || document.documentElement.dataset.design === "v2") return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     if (reduce || saveData) return;
@@ -60,10 +62,11 @@ export default function BgVideo({ name, className }: Props) {
     io.observe(v);
     return () => {
       io.disconnect();
+      v.pause();
       if (typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idle);
       clearTimeout(idle);
     };
-  }, [name]);
+  }, [name, apex]);
 
   return (
     <video
