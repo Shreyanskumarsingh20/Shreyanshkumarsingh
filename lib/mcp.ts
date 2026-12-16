@@ -9,7 +9,7 @@ export const MCP_SERVER_NAME = "com.shreyanshkumarsingh/portfolio";
 export const MCP_SERVER_VERSION = "1.0.0";
 export const MCP_TITLE = "Shreyansh Kumar Singh — portfolio";
 export const MCP_DESCRIPTION =
-  "Read-only access to Shreyansh Kumar Singh's portfolio: profile, nine project case studies, RamanByte experience, skills, FAQ answers and contact details (email). AI & full-stack engineer, Pune, India.";
+  "Read-only access to Shreyansh Kumar Singh's portfolio: profile, eleven project case studies, RamanByte and independent client experience, skills, FAQ answers and contact details (email). AI & full-stack engineer, Pune, India.";
 export const MCP_PROTOCOL_VERSIONS = ["2026-07-28", "2025-11-25", "2025-06-18"];
 export const WEBMCP_TOOLS = ["get_profile", "list_projects", "get_contact"];
 

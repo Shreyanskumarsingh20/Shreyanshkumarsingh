@@ -45,7 +45,7 @@ function home(): Doc {
   return {
     title: `${PERSON.name} — AI & Full-Stack Engineer, Pune`,
     description: SUMMARY,
-    updated: "2026-11-26",
+    updated: "2026-12-16",
     body: [
       `# ${PERSON.name} — ${PERSON.jobTitle}`,
       "",
@@ -54,11 +54,11 @@ function home(): Doc {
       "## Start here",
       "",
       `- [About](${abs("/about")}) — profile, key facts, timeline`,
-      `- [Projects](${abs("/projects")}) — ten case studies`,
-      `- [Experience](${abs("/experience")}) — RamanByte, since January 2023`,
+      `- [Projects](${abs("/projects")}) — eleven case studies`,
+      `- [Experience](${abs("/experience")}) — RamanByte since January 2023 & independent client delivery`,
       `- [Skills](${abs("/skills")}) · [FAQ](${abs("/faq")}) · [Contact](${abs("/contact")})`,
       "",
-      "## Projects (THE RANGE) — ten case studies",
+      "## Projects (THE RANGE) — eleven case studies",
       "",
       ...PROJECTS.map((p) => `- [${caseStudyBySlug(p.slug)?.h1 ?? p.name}](${abs(projectHref(p.slug))}) — ${p.line}`),
       "",
@@ -99,13 +99,13 @@ function about(): Doc {
 
 function experience(): Doc {
   return {
-    title: `Experience — ${PERSON.name} at RamanByte`,
-    description: `${PERSON.name} has been a full-stack developer at RamanByte, Pune, since January 2023.`,
-    updated: "2026-10-08",
+    title: `Experience — ${PERSON.name} at RamanByte & Client Work`,
+    description: `${PERSON.name} has been a full-stack developer at RamanByte, Pune, since January 2023, alongside independent freelance client deliveries like FloraCare.`,
+    updated: "2026-12-16",
     body: [
-      `# Experience — ${PERSON.name}, full-stack at ${PERSON.employer.name}`,
+      `# Experience — ${PERSON.name}, full-stack at ${PERSON.employer.name} & independent client work`,
       "",
-      `${PERSON.name} has been a full-stack developer at ${PERSON.employer.name}, Pune, since January 2023, owning the whole vertical slice: ASP.NET Web API, SQL Server schema, and the Angular or Flutter client.`,
+      `${PERSON.name} has been a full-stack developer at ${PERSON.employer.name}, Pune, since January 2023, owning the whole vertical slice: ASP.NET Web API, SQL Server schema, and the Angular or Flutter client — alongside independent freelance client builds such as FLORACARE & Ninoto Achumi.`,
       "",
       "## About RamanByte, the company",
       "",
@@ -133,7 +133,7 @@ function skills(): Doc {
   return {
     title: `Skills — ${PERSON.name}, ${PERSON.jobTitle}`,
     description: "Every skill, linked to where it was used.",
-    updated: "2026-10-08",
+    updated: "2026-12-16",
     body: [
       `# Skills of ${PERSON.name} — ${PERSON.jobTitle}`,
       "",
@@ -156,7 +156,7 @@ function faq(): Doc {
   return {
     title: `FAQ — ${PERSON.name}, ${PERSON.jobTitle}`,
     description: "Direct answers about his background, work and availability.",
-    updated: "2026-10-08",
+    updated: "2026-12-16",
     body: [
       `# Frequently asked questions about ${PERSON.name}`,
       "",
@@ -220,8 +220,8 @@ function privacy(): Doc {
 function projects(): Doc {
   return {
     title: `Projects — ${PERSON.name}`,
-    description: "Ten projects, each with a case study.",
-    updated: "2026-11-26",
+    description: "Eleven projects, each with a case study.",
+    updated: "2026-12-16",
     body: [
       `# Projects by ${PERSON.name} — AI & full-stack case studies`,
       "",
@@ -318,7 +318,7 @@ function resume(): Doc {
   return {
     title: `Résumé — ${PERSON.name}`,
     description: SUMMARY,
-    updated: "2026-10-08",
+    updated: "2026-12-16",
     body: [
       `# ${PERSON.name} — Résumé`,
       "",
@@ -329,6 +329,7 @@ function resume(): Doc {
       "## Experience",
       "",
       `- **${PERSON.employer.role}, ${PERSON.employer.name}, Pune** — January 2023 – present. Classroom+ LMS (admin, student, faculty apps), PIBM journal portal, Dada Udyogini marketplace apps (with DadaLoad distributed k6 load testing), Vidur Industry Connect. Details: ${abs("/experience")}`,
+      `- **Independent Freelance Client Work** — 2026. FLORACARE & Ninoto Achumi botanical portfolio and 0%-fee WhatsApp storefront (Next.js 15, React 19, TypeScript, Tailwind v4, Framer Motion, Zustand) with interactive 45-day propagation slider and Founder Studio. Details: ${abs("/experience#case-7")}`,
       "",
       "## Projects",
       "",
@@ -350,7 +351,7 @@ function developers(): Doc {
   return {
     title: `Developer API — ${PERSON.name}, ${PERSON.jobTitle}`,
     description: "Read-only JSON API, OpenAPI 3.1 spec and MCP server for the portfolio. No key needed.",
-    updated: "2026-10-10",
+    updated: "2026-12-16",
     body: [
       `# Developer API for ${PERSON.name}'s portfolio`,
       "",

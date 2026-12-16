@@ -7,7 +7,7 @@ import { SKILL_GROUPS } from "@/lib/skills";
 import { SITE_URL, PERSON_ID, OG_BASE } from "@/lib/site";
 import { graph, coreNodes, pageNode } from "@/lib/jsonld";
 
-const UPDATED = "2026-10-08";
+const UPDATED = "2026-12-16";
 const TITLE = "Skills — Shreyansh Kumar Singh, AI & Full-Stack Engineer";
 const DESCRIPTION =
   "Skills of Shreyansh Kumar Singh, AI & full-stack engineer, each linked to real work: RAG, LLM agents, C#, ASP.NET Core, Angular, Next.js, SQL Server.";

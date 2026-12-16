@@ -1,6 +1,6 @@
 import { repo } from "@/lib/site";
 
-// THE RANGE — the ten project cards. Every field traces back to the
+// THE RANGE — the eleven project cards. Every field traces back to the
 // project's own real repository/design tokens (see RESEARCH.md /
 // CHANGELOG.md for provenance) — nothing here is invented.
 
@@ -68,6 +68,31 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     n: "01",
+    slug: "floracare-botanical-storefront",
+    name: "FLORACARE",
+    ref: "2611.COM.11",
+    domain: "COMMERCE & BRAND",
+    domColor: "gold",
+    accent: "#C8684C",
+    line: "An editorial botanical portfolio and zero-fee WhatsApp storefront for horticulturist Ninoto Achumi and FLORACARE Garden Needs in Dimapur — with a 45-day propagation slider, live stock studio and JSON CMS export.",
+    figs: [
+      ["0%", "Checkout platform fee"],
+      ["9", "Curated vessels & live cultivars"],
+      ["3", "Founder Studio live tools"],
+    ],
+    stack: ["Next.js 15", "React 19", "TypeScript", "Tailwind v4", "Framer Motion", "Zustand"],
+    url: repo("Floracare"),
+    art: {
+      kind: "scrollable",
+      chromeLabel: "floracare — botanical portfolio & WhatsApp storefront",
+      img: "/shots/floracare-real.jpg",
+      alt: "FLORACARE & Ninoto Achumi real homepage, full length — 'Rooted in Patience, Crafted for Living Spaces.' with live nursery photography, 5-chapter stem-growth timeline and credentials dossier",
+      w: 900,
+      h: 2953,
+    },
+  },
+  {
+    n: "02",
     slug: "track-my-happiness",
     name: "TRACKMYHAPPINESS",
     ref: "2611.MOB.10",
@@ -92,7 +117,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    n: "02",
+    n: "03",
     slug: "collectors-pulse-ai-newsroom",
     name: "THE COLLECTOR'S PULSE",
     ref: "2606.EDT.06",
@@ -117,7 +142,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    n: "03",
+    n: "04",
     slug: "nythera-ai-penetration-testing-agent",
     name: "NYTHERA",
     ref: "2607.SEC.02",
@@ -142,7 +167,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    n: "04",
+    n: "05",
     slug: "sarthi-rag-banking-copilot",
     name: "SARTHI",
     ref: "2607.AI.03",
@@ -170,7 +195,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    n: "05",
+    n: "06",
     slug: "antarang-3d-art-museum-react-three-fiber",
     name: "ANTARANG",
     ref: "2607.SPT.04",
@@ -199,7 +224,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    n: "06",
+    n: "07",
     slug: "bookverse-ai-book-summaries",
     name: "BOOKVERSE AI",
     ref: "2607.PRD.05",
@@ -224,7 +249,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    n: "07",
+    n: "08",
     slug: "the-evolution-physics-simulators",
     name: "THE EVOLUTION",
     ref: "2607.SIM.01",
@@ -279,7 +304,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    n: "08",
+    n: "09",
     slug: "vaultiq-dotnet-angular-clean-architecture",
     name: "VAULTIQ",
     ref: "2606.PLT.07",
@@ -304,7 +329,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    n: "09",
+    n: "10",
     slug: "hallogenai-multi-agent-bug-fix-verification",
     name: "HALLOGENAI",
     ref: "2607.VER.08",
@@ -336,7 +361,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    n: "10",
+    n: "11",
     slug: "revuelto-scroll-canvas-animation",
     name: "REVUELTO: ASSEMBLED",
     ref: "2609.MOT.09",

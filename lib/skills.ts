@@ -92,14 +92,25 @@ export const SKILL_GROUPS: SkillGroup[] = [
       },
       {
         name: "Next.js (App Router) · React 19 · TypeScript",
-        detail: "Five Next.js AI projects, from RAG to an AI-curated newsroom.",
-        evidence: [pj("sarthi-rag-banking-copilot", "Sarthi"), pj("collectors-pulse-ai-newsroom", "The Collector's Pulse")],
+        detail: "Six Next.js projects, from RAG and an AI-curated newsroom to a founder-led botanical storefront.",
+        evidence: [
+          pj("floracare-botanical-storefront", "FloraCare"),
+          pj("sarthi-rag-banking-copilot", "Sarthi"),
+          pj("collectors-pulse-ai-newsroom", "The Collector's Pulse"),
+        ],
       },
-      { name: "Tailwind CSS · Bootstrap · shadcn/Radix", detail: "Design systems written as tokens before components." },
+      {
+        name: "Tailwind CSS · Zustand · Bootstrap · shadcn/Radix",
+        detail: "Design systems written as tokens before components, paired with persisted client state.",
+        evidence: [pj("floracare-botanical-storefront", "FloraCare"), xp("case-7", "FloraCare client build")],
+      },
       {
         name: "GSAP · Lenis · Framer Motion",
-        detail: "Scroll-driven motion without scroll-jacking.",
-        evidence: [pj("revuelto-scroll-canvas-animation", "Revuelto")],
+        detail: "Scroll-driven motion and SVG path choreography without scroll-jacking.",
+        evidence: [
+          pj("revuelto-scroll-canvas-animation", "Revuelto"),
+          pj("floracare-botanical-storefront", "FloraCare"),
+        ],
       },
     ],
   },

@@ -12,17 +12,17 @@ import { EXPERIENCE_CASES } from "@/lib/experience";
 // teaches it to ignore the field. changefreq/priority are omitted because
 // Google ignores both. Bump a date here when that page's content changes.
 const UPDATED = {
-  home: "2026-11-26",
-  about: "2026-11-26",
-  experience: "2026-10-08",
-  skills: "2026-11-26",
-  faq: "2026-11-26",
+  home: "2026-12-16",
+  about: "2026-12-16",
+  experience: "2026-12-16",
+  skills: "2026-12-16",
+  faq: "2026-12-16",
   contact: "2026-10-08",
   privacy: "2026-10-10",
-  projects: "2026-11-26",
+  projects: "2026-12-16",
   notes: "2026-10-08",
-  resume: "2026-11-26",
-  developers: "2026-11-26",
+  resume: "2026-12-16",
+  developers: "2026-12-16",
 } as const;
 
 function projectImages(): string[] {

@@ -9,10 +9,10 @@ import { caseStudyBySlug } from "@/lib/case-studies";
 import { SITE_URL, PERSON_ID, OG_BASE } from "@/lib/site";
 import { graph, coreNodes, pageNode } from "@/lib/jsonld";
 
-const UPDATED = "2026-11-26";
+const UPDATED = "2026-12-16";
 const TITLE = "Projects — Shreyansh Kumar Singh, AI & Full-Stack Engineer";
 const DESCRIPTION =
-  "Ten projects by Shreyansh Kumar Singh, AI & full-stack engineer: a global parcel tracker, RAG banking copilot, AI pentest agent, 3D museum and more.";
+  "Eleven projects by Shreyansh Kumar Singh, AI & full-stack engineer: a botanical storefront, global parcel tracker, RAG banking copilot, AI pentest agent and more.";
 const CRUMBS = [
   { name: "Home", path: "/" },
   { name: "Projects", path: "/projects" },
@@ -21,7 +21,7 @@ const CRUMBS = [
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  keywords: ["Shreyansh Kumar Singh projects", "TrackMyHappiness", "RAG copilot", "AI pentest agent", "multi-agent QA", "React Three Fiber museum", "case studies"],
+  keywords: ["Shreyansh Kumar Singh projects", "FloraCare", "TrackMyHappiness", "RAG copilot", "AI pentest agent", "multi-agent QA", "React Three Fiber museum", "case studies"],
   alternates: { canonical: "/projects", types: { "text/markdown": "/projects.md" } },
   openGraph: { ...OG_BASE, type: "website", url: "/projects", title: TITLE, description: DESCRIPTION },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },

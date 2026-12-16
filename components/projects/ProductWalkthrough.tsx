@@ -7,11 +7,12 @@ import type { CSSVarStyle } from "@/lib/css-vars";
 import Lightbox from "@/components/experience/Lightbox";
 
 /**
- * Interactive step-by-step product walkthrough paired with a live phone-bezel
- * preview. Every step's heading, summary and technical detail remain in normal
- * semantic HTML (visible to readers, crawlers and screen readers); selecting a
- * step switches the spotlighted screen on the right and opens a full-size
- * Lightbox on click.
+ * Interactive step-by-step product walkthrough paired with a live device
+ * preview (phone bezel for mobile apps, browser chrome for web products).
+ * Every step's heading, summary and technical detail remain in normal semantic
+ * HTML (visible to readers, crawlers and screen readers); selecting a step
+ * switches the spotlighted screen on the right and opens a full-size Lightbox
+ * on click.
  */
 export default function ProductWalkthrough({
   steps,
@@ -25,12 +26,16 @@ export default function ProductWalkthrough({
 
   const current = steps[active] ?? steps[0];
   const screen = current?.screen ?? steps.find((s) => s.screen)?.screen;
+  const isBrowser = Boolean(screen && screen.w > screen.h);
 
   const prev = () => setActive((i) => (i - 1 + steps.length) % steps.length);
   const next = () => setActive((i) => (i + 1) % steps.length);
 
   return (
-    <div className="hiw-grid" style={{ "--accent": accent } as CSSVarStyle}>
+    <div
+      className={`hiw-grid${isBrowser ? " hiw-grid--browser" : ""}`}
+      style={{ "--accent": accent } as CSSVarStyle}
+    >
       <ol className="hiw-steps">
         {steps.map((s, i) => {
           const isActive = i === active;
@@ -61,7 +66,10 @@ export default function ProductWalkthrough({
       </ol>
 
       {screen && (
-        <aside className="hiw-stage" aria-label="Live app screen preview">
+        <aside
+          className={`hiw-stage${isBrowser ? " hiw-stage--browser" : ""}`}
+          aria-label="Live app screen preview"
+        >
           <div className="hiw-stage-card">
             <div className="hiw-stage-bar">
               <span className="hiw-stage-step mono">
@@ -70,8 +78,19 @@ export default function ProductWalkthrough({
               <span className="hiw-stage-label mono">{screen.label}</span>
             </div>
 
-            <div className="hiw-bezel">
-              <div className="hiw-bezel-notch" aria-hidden="true" />
+            <div className={`hiw-bezel${isBrowser ? " hiw-bezel--browser" : ""}`}>
+              {isBrowser ? (
+                <div className="hiw-browser-bar" aria-hidden="true">
+                  <span className="hiw-browser-dots">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <span className="hiw-browser-url mono">{screen.label}</span>
+                </div>
+              ) : (
+                <div className="hiw-bezel-notch" aria-hidden="true" />
+              )}
               <button
                 type="button"
                 className="hiw-screen-btn"
@@ -83,7 +102,7 @@ export default function ProductWalkthrough({
                   alt={screen.alt}
                   width={screen.w}
                   height={screen.h}
-                  sizes="(max-width: 900px) 82vw, 320px"
+                  sizes={isBrowser ? "(max-width: 960px) 92vw, 560px" : "(max-width: 900px) 82vw, 320px"}
                 />
               </button>
             </div>
@@ -106,7 +125,12 @@ export default function ProductWalkthrough({
       )}
 
       {lightbox && screen && (
-        <Lightbox src={screen.img} alt={screen.alt} phone onClose={() => setLightbox(false)} />
+        <Lightbox
+          src={screen.img}
+          alt={screen.alt}
+          phone={!isBrowser}
+          onClose={() => setLightbox(false)}
+        />
       )}
     </div>
   );

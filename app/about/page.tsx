@@ -70,8 +70,9 @@ const FACTS: [string, React.ReactNode][] = [
   [
     "Independent work",
     <>
-      Ten projects across ten domains — mobile &amp; web products, RAG, autonomous security testing, AI QA, 3D, physics
-      simulation, editorial, enterprise architecture and scroll-driven motion (<Link href="/#range">the range</Link>)
+      Eleven projects across eleven domains — founder-led commerce &amp; brand, mobile &amp; web products, RAG,
+      autonomous security testing, AI QA, 3D, physics simulation, editorial, enterprise architecture and scroll-driven
+      motion (<Link href="/#range">the range</Link>)
     </>,
   ],
   ["Open to", "Full-time or hybrid roles: applied AI engineering first, then AI-focused full-stack, AI security tooling, and senior .NET / Angular"],
@@ -147,11 +148,11 @@ export default function AboutPage() {
             faculty apps, and a two-app artisan marketplace launched on a fixed public date.
           </p>
           <p>
-            Alongside it he has built <Link href="/#range">ten independent projects across ten domains</Link>:
-            mobile &amp; web products, retrieval-augmented generation, autonomous security testing, AI quality assurance,
-            3D, physics simulation, editorial products, enterprise architecture and scroll-driven motion. The production
-            work taught him what fails when real users arrive. The independent work is where he applies that lesson to
-            newer problems.
+            Alongside it he has built <Link href="/#range">eleven independent projects across eleven domains</Link>:
+            founder-led commerce &amp; brand, mobile &amp; web products, retrieval-augmented generation, autonomous
+            security testing, AI quality assurance, 3D, physics simulation, editorial products, enterprise architecture
+            and scroll-driven motion. The production work taught him what fails when real users arrive. The independent
+            work is where he applies that lesson to newer problems.
           </p>
         </div>
         <figure className="pg-photo pg-photo--wide rise">
@@ -294,7 +295,7 @@ export default function AboutPage() {
             looks like.
           </p>
           <p>
-            <b>He is self-critical without being slow.</b> He has shipped ten projects in five languages while still
+            <b>He is self-critical without being slow.</b> He has shipped eleven projects in five languages while still
             writing the specification and the audit for each. Speed, in his view, makes rigor affordable — not optional.
           </p>
           <p>
@@ -345,7 +346,7 @@ export default function AboutPage() {
             Experience at RamanByte
           </Link>
           <Link className="btn btn-ghost" href="/#range">
-            The ten projects
+            The eleven projects
           </Link>
         </div>
       </section>

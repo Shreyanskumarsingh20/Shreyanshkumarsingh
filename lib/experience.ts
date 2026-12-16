@@ -1,9 +1,10 @@
-// EXPERIENCE — four years at RamanByte, told through six case studies. Prose
-// blocks (`html` fields) are stored as static HTML strings (ported verbatim
-// from experience.html, including their inline <b>/<i>/<span class="mono">
-// markup) and rendered via dangerouslySetInnerHTML — this is the site
-// owner's own authored copy, not user input, so it's safe and avoids
-// hand-rebuilding dozens of inline-formatted paragraphs as JSX.
+// EXPERIENCE — four years at RamanByte plus independent freelance client
+// delivery, told through seven case studies. Prose blocks (`html` fields) are
+// stored as static HTML strings (ported verbatim from experience.html,
+// including their inline <b>/<i>/<span class="mono"> markup) and rendered via
+// dangerouslySetInnerHTML — this is the site owner's own authored copy, not
+// user input, so it's safe and avoids hand-rebuilding dozens of
+// inline-formatted paragraphs as JSX.
 
 export type ShotItem = {
   img: string;
@@ -790,6 +791,140 @@ export const EXPERIENCE_CASES: ExperienceCase[] = [
     sideHtml:
       "In active development — an internal client project, not yet publicly launched. Screens here are from the staging admin console; the citizen mobile app is next to be captured.",
   },
+  {
+    id: "case-7",
+    no: "07",
+    domain: "E-commerce · Brand & Botanical Storefront",
+    ref: "Independent · freelance client",
+    title: "FLORACARE &amp; Ninoto Achumi — Botanical Storefront",
+    line: "An independent freelance client platform uniting horticulturist Ninoto Achumi's portfolio with FLORACARE Garden Needs in Dimapur, Nagaland — an archival editorial brand showcase, interactive 45-day propagation lab, zero-fee WhatsApp checkout, and an in-browser Founder Studio.",
+    badges: [
+      { text: "Next.js 15" },
+      { text: "React 19" },
+      { text: "TypeScript" },
+      { text: "Tailwind CSS v4" },
+      { text: "Framer Motion" },
+      { text: "Zustand" },
+      { text: "● Delivered · freelance client", variant: "live" },
+    ],
+    gallery: {
+      kind: "shots",
+      items: [
+        {
+          img: "/shots/floracare/hero.jpg",
+          alt: "FLORACARE hero section — editorial arch framing Ninoto Achumi's Blush-Peach Bougainvillea with the official FLORACARE seal, Live Studio inset card and direct WhatsApp CTA",
+          label: "floracare — editorial hero & studio lockup",
+          thumb: "Hero",
+        },
+        {
+          img: "/shots/floracare/propagation-lab.jpg",
+          alt: "Interactive 45-Day Propagation Lab — draggable split slider comparing Day 00 cambium incision against Day 45 fibrous white root ball",
+          label: "propagation lab — day 0 vs day 45 slider",
+          thumb: "Prop Lab",
+        },
+        {
+          img: "/shots/floracare/nursery-gallery.jpg",
+          alt: "Living Nursery Gallery — authentic photographs of homegrown Bougainvillea specimens from Dimapur with natural bloom color palettes",
+          label: "nursery gallery — living specimen archive",
+          thumb: "Nursery",
+        },
+        {
+          img: "/shots/floracare/storefront.jpg",
+          alt: "Storefront catalog — nine vessels, live Bougainvilleas, bonsai trunks and care essentials with category counts, search and Macro & Specs inspection",
+          label: "storefront — curated vessels & specimens",
+          thumb: "Shop",
+        },
+        {
+          img: "/shots/floracare/botanical-bag.jpg",
+          alt: "Botanical Bag slide-over drawer — itemized rupee totals, Dimapur studio pickup selector, gardening level pills and formatted WhatsApp order preview",
+          label: "botanical bag — zero-fee WhatsApp checkout",
+          thumb: "Bag",
+        },
+        {
+          img: "/shots/floracare/founder-studio.jpg",
+          alt: "Founder Studio modal — live rupee price editing, stock status toggles, Add Grown Flower photo upload and portable JSON CMS snapshot export",
+          label: "founder studio — live stock & CMS export",
+          thumb: "Studio",
+        },
+        {
+          img: "/shots/floracare/consultations.jpg",
+          alt: "Hydroponics, Nursery Advisory and Training portal — dark basalt section with Certified Master Trainer service tiers and direct WhatsApp booking",
+          label: "consultations — hydroponics & workshops",
+          thumb: "Consult",
+        },
+      ],
+      caption:
+        "Seven screens captured live off the running Next.js 15 production build — including the interactive Botanical Bag drawer with an itemized order and the in-browser Founder Studio modal.",
+    },
+    aboutHtml: [
+      "Unlike the six RamanByte enterprise deliveries above, <b>FLORACARE &amp; Ninoto Achumi is an independent freelance client build</b> — designed and engineered directly for Ninoto Achumi, a Propagation Specialist and Certified Master Trainer in Hydroponic Farming running FLORACARE Garden Needs in Khermahal, Dimapur, Nagaland.",
+      "The brief required one digital flagship that carried both his personal horticultural authority and a working retail storefront for sculptural planters and homegrown Bougainvilleas — without saddling a regional specialty nursery with payment-gateway commissions, paid CMS subscriptions or fragile backend hosting.",
+    ],
+    built: [
+      {
+        title: "Archival botanical design system &amp; Stem-Growth Timeline",
+        bodyHtml:
+          "Built a bespoke Tailwind CSS v4 token palette (parchment <span class=\"mono\">#FAF8F5</span>, deep basalt <span class=\"mono\">#14241F</span>, raw terracotta <span class=\"mono\">#C8684C</span>, bract magenta <span class=\"mono\">#9E2A5B</span>), self-hosted Cormorant Garamond and Plus Jakarta Sans via <span class=\"mono\">@fontsource</span>, a 3.5% SVG paper-grain overlay, and a Framer Motion <span class=\"mono\">useScroll</span> / <span class=\"mono\">useSpring</span> vertical SVG stem animating across five founder chapters and four verified credentials.",
+      },
+      {
+        title: "Interactive 45-Day Propagation Lab &amp; Living Nursery Archive",
+        bodyHtml:
+          "Engineered a pointer-captured split comparison slider contrasting a Day 0 cambium bark incision with a Day 45 fibrous white root ball (plus preset buttons and an accessible range input), four propagation technique cards, and a Living Specimen Archive showcasing authentic Dimapur studio photos with bloom hex chips and full-resolution lightbox inspection.",
+      },
+      {
+        title: "Multi-variant storefront catalog &amp; Macro Specs modal",
+        bodyHtml:
+          "Structured nine products across four categories (FloraCare Vessels, Live Bougainvillea, Bonsai Specimens, Care Essentials) with real-time search, category counts, size/pairing variant pricing, live stock badges, and a Macro &amp; Specs modal detailing porosity, drainage and monsoon-safe soil mixes.",
+      },
+      {
+        title: "Botanical Bag &amp; 0%-fee WhatsApp conversational checkout",
+        bodyHtml:
+          "Wired a persistent Zustand store powering a floating bag bar and slide-over Botanical Bag drawer. Buyers set quantities, city/state, gardening experience level (so Ninoto attaches a custom care sheet) and Dimapur pickup vs. regional dispatch; <span class=\"mono\">src/lib/whatsapp.ts</span> generates itemized rupee order briefs, specimen checks and hydroponic booking payloads with live preview and 1-tap copy.",
+      },
+      {
+        title: "In-browser Founder Studio, Field Notes &amp; business-card footer",
+        bodyHtml:
+          "Shipped a mobile-friendly 3-tab Founder Studio modal so Ninoto can update variant prices and stock statuses live, publish fresh nursery flower photos via <span class=\"mono\">FileReader</span> straight into the gallery, and export a portable JSON catalog snapshot — plus a 3-issue Botanical Journal reader and a blush-clay footer faithfully echoing his physical Khermahal business card.",
+      },
+    ],
+    stackGroups: [
+      {
+        label: "Front end",
+        tags: [
+          "Next.js 15",
+          "React 19",
+          "TypeScript",
+          "Tailwind CSS v4",
+          "Framer Motion",
+          "Zustand",
+          "Lucide",
+        ],
+      },
+      {
+        label: "Commerce &amp; CMS",
+        tags: [
+          "WhatsApp Business URI",
+          "Zustand persist",
+          "FileReader upload",
+          "JSON snapshot export",
+        ],
+      },
+      {
+        label: "Delivery",
+        tags: ["@fontsource self-hosted", "Vercel", "Git · GitHub"],
+      },
+    ],
+    nums: [
+      { vHtml: "0%", kHtml: "Gateway &amp; platform checkout fees" },
+      { vHtml: "9", kHtml: "Multi-variant vessels &amp; live cultivars" },
+      { vHtml: "Nov '26", kHtml: "Independent freelance delivery" },
+      { vHtml: "3", kHtml: "Founder Studio live management tabs" },
+    ],
+    sideLabel: "Independent client build",
+    sideHtml:
+      "Delivered independently for FLORACARE & Ninoto Achumi in Dimapur, Nagaland. Full product walkthrough and architecture notes are also on the project case study page.",
+    sideLink: { text: "Source on GitHub →", href: "https://github.com/Shreyanskumarsingh20/Floracare" },
+  },
 ];
 
 export const COMPANY_FACTS: { dt: string; dd: string }[] = [
@@ -845,10 +980,10 @@ export const EXP_TECH_GROUPS: { label: string; items: { mono: string; name: stri
     label: "Front end",
     items: [
       { mono: "NG", name: "Angular" },
+      { mono: "NX", name: "Next.js · React" },
       { mono: "TS", name: "TypeScript" },
       { mono: "Rx", name: "RxJS" },
-      { mono: "{ }", name: "SCSS" },
-      { mono: "B5", name: "Bootstrap" },
+      { mono: "TW", name: "Tailwind · SCSS" },
       { mono: "Fl", name: "Flutter / Dart" },
     ],
   },

@@ -46,7 +46,7 @@
     & .stack-left { overflow: visible; width: 100%; }
     & .stack-right { width: 100%; height: clamp(340px,55vh,700px); position: relative; }
     & .stack-right .card-art { border-radius: 5px; border: 1px solid var(--line); box-shadow: 0 36px 46px -23px #000a; }
-    & #project-01 .stack-right {
+    & [data-project="track-my-happiness"] .stack-right {
       justify-content: center; align-items: center;
       &::before {
         content: attr(data-number); position: absolute; color: transparent;

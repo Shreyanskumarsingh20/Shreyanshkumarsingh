@@ -32,7 +32,7 @@ export default function Range() {
         </h2>
         <Link className="apex-only ax-index" href="/projects">Project index ↗</Link>
         <p className="classic-only rise measure" style={{ transitionDelay: "60ms" }}>
-          Ten AI and full-stack projects by Shreyansh Kumar Singh — THE
+          Eleven AI and full-stack projects by Shreyansh Kumar Singh — THE
           RANGE. Every repository below is real: the reference numbers are derived
           from commit dates (<span className="mono">YYMM.CODE.serial</span>),
           not invented. Keep scrolling — each project pins to the top of the
@@ -49,6 +49,7 @@ export default function Range() {
               key={p.n}
               className="stack-card"
               id={`project-${p.n}`}
+              data-project={p.slug}
               style={{ "--accent": p.accent, "--on-accent": onColor(p.accent), "--k": i } as CSSVarStyle}
             >
               <div className="stack-card-inner">

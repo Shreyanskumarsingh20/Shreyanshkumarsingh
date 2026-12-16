@@ -41,7 +41,7 @@ const handler = createMcpHandler(
       {
         title: "List projects",
         description:
-          "The ten independent projects (slug, name, domain, one-line description, stack, case-study URL, source URL when public). Pass a slug to get_project for the full case study.",
+          "The eleven independent projects (slug, name, domain, one-line description, stack, case-study URL, source URL when public). Pass a slug to get_project for the full case study.",
         inputSchema: z.object({}),
         annotations: READ_ONLY,
       },
@@ -67,7 +67,7 @@ const handler = createMcpHandler(
       {
         title: "Get professional experience",
         description:
-          "His production work at RamanByte Pvt. Ltd. (Pune) since January 2023 as markdown: the Classroom+ platform, PIBM journal portal, Dada Udyogini apps, Vidur Industry Connect, how the work runs, and the stack.",
+          "His production work at RamanByte Pvt. Ltd. (Pune) since January 2023 plus independent freelance client delivery (FloraCare) as markdown: the Classroom+ platform, PIBM journal portal, Dada Udyogini apps, Vidur Industry Connect, FloraCare botanical storefront, how the work runs, and the stack.",
         inputSchema: z.object({}),
         annotations: READ_ONLY,
       },

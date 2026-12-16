@@ -23,7 +23,7 @@ export const FAQS: Faq[] = [
     group: "About",
     home: true,
     q: "Who is Shreyansh Kumar Singh?",
-    a: "Shreyansh Kumar Singh is an AI and full-stack engineer based in Pune, India. He builds AI-native systems — RAG pipelines, LLM agent loops, autonomous security tooling — and has been a full-stack developer at RamanByte since January 2023, shipping production .NET, SQL Server and Angular software. This site, THE RANGE, is ten of his repositories stacked into one scroll.",
+    a: "Shreyansh Kumar Singh is an AI and full-stack engineer based in Pune, India. He builds AI-native systems — RAG pipelines, LLM agent loops, autonomous security tooling — and has been a full-stack developer at RamanByte since January 2023, shipping production .NET, SQL Server and Angular software. This site, THE RANGE, is eleven of his repositories stacked into one scroll.",
   },
   {
     id: "where-is-shreyansh-based",
@@ -54,7 +54,7 @@ export const FAQS: Faq[] = [
     id: "ramanbyte",
     group: "Work",
     q: "What does Shreyansh do at RamanByte?",
-    a: "He's a full-stack developer on Classroom+, RamanByte's learning-management platform, and owns the whole vertical slice: ASP.NET Web API design, the SQL Server schema, and the Angular or Flutter client that consumes it. Six of those builds are written up on the Experience page: PIBM's A Journal of Management (live, ISSN 2455-8796), the Classroom+ admin, student and faculty apps, the Dada Udyogini Flutter marketplace apps, and the Vidur Industry Connect admin console.",
+    a: "He's a full-stack developer on Classroom+, RamanByte's learning-management platform, and owns the whole vertical slice: ASP.NET Web API design, the SQL Server schema, and the Angular or Flutter client that consumes it. Six of those RamanByte builds are written up on the Experience page — PIBM's A Journal of Management (live, ISSN 2455-8796), the Classroom+ admin, student and faculty apps, the Dada Udyogini Flutter marketplace apps, and the Vidur Industry Connect admin console — alongside FloraCare, an independent freelance client storefront.",
   },
   {
     id: "tech-stack",
@@ -66,7 +66,7 @@ export const FAQS: Faq[] = [
     id: "production-software",
     group: "Work",
     q: "Has Shreyansh shipped production software?",
-    a: "Yes — production software at RamanByte since January 2023, alongside independent AI systems like Sarthi. At RamanByte his code runs for real institutions: PIBM's journal portal is live on the institution's own domain, the Classroom+ student and faculty apps are live, and the Dada Udyogini marketplace apps launched on a fixed public date. The personal repositories are where he pushes into newer ground: agents, security tooling, 3D and simulation.",
+    a: "Yes — production software at RamanByte since January 2023, independent freelance client builds like FloraCare, and independent AI systems like Sarthi. At RamanByte his code runs for real institutions: PIBM's journal portal is live on the institution's own domain, the Classroom+ student and faculty apps are live, and the Dada Udyogini marketplace apps launched on a fixed public date. Independently, he shipped FloraCare for a Dimapur nursery and builds systems spanning agents, security tooling, 3D and simulation.",
   },
   {
     id: "approach",
@@ -84,7 +84,7 @@ export const FAQS: Faq[] = [
     id: "why-the-range",
     group: "Work",
     q: "Why is the portfolio called THE RANGE?",
-    a: "THE RANGE is named for its spread: ten repositories across ten domains, built on one discipline. The domains are mobile & web products, editorial, security, applied AI, 3D, product, simulation, enterprise platform, QA verification and motion. It's a scroll-driven stack of running work, each project with its real stack and source link, instead of a grid of screenshots.",
+    a: "THE RANGE is named for its spread: eleven repositories across eleven domains, built on one discipline. The domains are commerce & brand, mobile & web products, editorial, security, applied AI, 3D, product, simulation, enterprise platform, QA verification and motion. It's a scroll-driven stack of running work, each project with its real stack and source link, instead of a grid of screenshots.",
   },
   {
     id: "open-to-roles",
@@ -97,7 +97,7 @@ export const FAQS: Faq[] = [
     id: "years-of-experience",
     group: "Hiring",
     q: "How much experience does Shreyansh have?",
-    a: "Nearly four years of production software development, as a full-stack developer at RamanByte since January 2023 — ASP.NET Core, SQL Server, Angular and Flutter shipped to paying institutions — plus ten independent projects across mobile, AI, security, 3D and simulation.",
+    a: "Nearly four years of production software development, as a full-stack developer at RamanByte since January 2023 — ASP.NET Core, SQL Server, Angular and Flutter shipped to paying institutions — plus eleven independent projects across client commerce, mobile, AI, security, 3D and simulation.",
   },
   {
     id: "good-fit",

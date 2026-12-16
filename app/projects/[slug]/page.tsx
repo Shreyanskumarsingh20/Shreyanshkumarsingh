@@ -307,5 +307,6 @@ function titleCase(s: string) {
     .replace(/\bVaultiq\b/g, "VaultIQ")
     .replace(/\bHallogenai\b/g, "HallogenAI")
     .replace(/\bTrackmyhappiness\b/g, "TrackMyHappiness")
+    .replace(/\bFloracare\b/g, "FloraCare")
     .replace(/'S\b/g, "'s");
 }

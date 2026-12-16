@@ -64,6 +64,214 @@ const U = "2026-10-08";
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
+    slug: "floracare-botanical-storefront",
+    title: "FloraCare — Editorial Botanical Portfolio & WhatsApp Storefront",
+    description:
+      "FloraCare by Shreyansh Kumar Singh: a founder-led Next.js 15 botanical storefront for Ninoto Achumi in Dimapur with zero-fee WhatsApp checkout and live Founder Studio.",
+    h1: "FloraCare: founder-led botanical commerce without checkout fees",
+    question:
+      "How do you ship an editorial storefront for a regional specialty nursery with 0% gateway fees and zero backend maintenance?",
+    tldr:
+      "FloraCare is an independent freelance client platform uniting the horticultural portfolio of Ninoto Achumi (Propagation Specialist & Certified Master Trainer in Hydroponic Farming) with FLORACARE Garden Needs in Dimapur, Nagaland. Built in Next.js 15, React 19, TypeScript, Tailwind CSS v4, Framer Motion and Zustand, it pairs tactile fine-art editorial storytelling and an interactive 45-day air-layering lab with zero-fee WhatsApp conversational checkout and an in-browser Founder Studio.",
+    howItWorks: [
+      {
+        step: "01",
+        title: "Open with authentic nursery craft, credentials and dual CTAs",
+        summary:
+          "The landing experience pairs real Dimapur Bougainvillea studio photography inside architectural hairline arches with immediate access to the catalog and founder WhatsApp concierge.",
+        detail:
+          "Typography pairs self-hosted Cormorant Garamond with Plus Jakarta Sans over a parchment palette (#FAF8F5) and a 3.5% SVG fractal-noise archival paper grain overlay. Below the hero, a scroll-linked SVG Stem-Growth Timeline animates across five chapters from 2021 to present alongside a verified apprenticeship and certification dossier.",
+        badge: "Next.js 15 · Editorial System · Scroll SVG Stem",
+        screen: {
+          img: "/shots/floracare/hero.jpg",
+          alt: "FloraCare hero section with Blush-Peach Bougainvillea in an arch frame, FLORACARE emblem, Live Studio inset card, 45 Days / Certified / 0% Fee proof strip and dual CTAs",
+          label: "floracare — editorial hero & brand seal",
+          w: 1280,
+          h: 800,
+        },
+      },
+      {
+        step: "02",
+        title: "Demonstrate 45-day propagation craft with an interactive macro slider",
+        summary:
+          "Visitors drag a pointer-captured lens between a Day 0 cambium bark incision and a Day 45 fibrous white root ball — proving nursery discipline before asking for a purchase.",
+        detail:
+          "Built with pointer-capture dragging, keyboard-accessible range input and quick focus presets (Day 0 Cut, 50/50 Compare, Day 45 Roots), paired with a four-method propagation matrix covering Precision Air Layering, Multi-Variety Grafting, Hardwood Stem Cutting and Controlled Seed Germination.",
+        badge: "Pointer-Capture Split Slider · 4 Propagation Methods",
+        screen: {
+          img: "/shots/floracare/propagation-lab.jpg",
+          alt: "FloraCare interactive Propagation Lab comparing Day 00 cambium incision against Day 45 fibrous white root ball harvest",
+          label: "floracare — 45-day air-layering macro lab",
+          w: 1280,
+          h: 800,
+        },
+      },
+      {
+        step: "03",
+        title: "Browse curated vessels and live cultivars with Macro & Specs",
+        summary:
+          "Nine products across four categories — FloraCare Vessels, Live Bougainvillea, Bonsai Specimens and Care Essentials — with instant search, variant selectors and stock badges.",
+        detail:
+          "Each card opens a Macro & Specs inspection modal showing surface grain swatches, porosity/rooting characteristics, drainage guidance, ideal Northeast monsoon soil mix, and direct live-specimen verification inquiries for rare cultivars.",
+        badge: "4 Categories · Variant Pricing · Macro Inspection",
+        screen: {
+          img: "/shots/floracare/storefront.jpg",
+          alt: "FloraCare storefront catalog with category filter pills, live search bar, Authentic Studio Photo badges and terracotta/Bougainvillea product cards",
+          label: "floracare — vessels & living specimens shop",
+          w: 1280,
+          h: 800,
+        },
+      },
+      {
+        step: "04",
+        title: "Check out at 0% fee via structured WhatsApp conversational payloads",
+        summary:
+          "A persistent Zustand Botanical Bag drawer turns multi-variant selections, city, gardening level and pickup/dispatch preference into a clean, itemized WhatsApp order.",
+        detail:
+          "Instead of routing buyers through a paid gateway that breaks down when live plant stock shifts daily, src/lib/whatsapp.ts compiles an itemized rupee summary, appends the buyer's experience tier so Ninoto includes a tailored care sheet, supports 1-tap clipboard copy, and deep-links straight into WhatsApp Business.",
+        badge: "Zustand Persist · 0% Gateway Fee · Care-Sheet Tagging",
+        screen: {
+          img: "/shots/floracare/botanical-bag.jpg",
+          alt: "FloraCare slide-over Botanical Bag drawer showing itemized ₹1,330 order, Dimapur pickup selector, gardening level pills, WhatsApp message preview and Confirm Order CTA",
+          label: "floracare — botanical bag & WhatsApp checkout",
+          w: 1280,
+          h: 800,
+        },
+      },
+      {
+        step: "05",
+        title: "Manage live prices, stock and new bloom photos in Founder Studio",
+        summary:
+          "A built-in mobile-ready studio modal lets Ninoto adjust variant prices, flip stock statuses, upload freshly photographed nursery blooms and export portable JSON snapshots.",
+        detail:
+          "Edits persist immediately via Zustand localStorage for live browser previews, and the CMS Export tab downloads a structured floracare-catalog-snapshot.json ready to commit into src/data/catalog.ts or bridge into Google Sheets / Sanity CMS as the nursery archive grows.",
+        badge: "In-Browser Studio · Photo Upload · JSON CMS Export",
+        screen: {
+          img: "/shots/floracare/founder-studio.jpg",
+          alt: "FloraCare Founder Studio modal listing all 9 products with live rupee price inputs, stock status dropdowns, Add Grown Flower tab and CMS Export tab",
+          label: "floracare — founder studio stock & gallery manager",
+          w: 1280,
+          h: 800,
+        },
+      },
+    ],
+    gallery: {
+      label: "Live Storefront & Studio Screens",
+      count: "6 views · captured off the running Next.js 15 app",
+      caption:
+        "Captured live from the running FloraCare production build — click any browser frame to inspect full resolution.",
+      items: [
+        {
+          img: "/shots/floracare/hero.jpg",
+          alt: "FloraCare editorial hero showcasing Ninoto Achumi's Blush-Peach Bougainvillea in an arch portal with circular FLORACARE emblem and Khermahal studio inset",
+          title: "Editorial Hero & Brand Lockup",
+          cap: "Archival parchment aesthetic, Cormorant Garamond headlines, authentic Dimapur nursery photography and dual Shop / WhatsApp CTAs.",
+          w: 1280,
+          h: 800,
+        },
+        {
+          img: "/shots/floracare/propagation-lab.jpg",
+          alt: "Interactive Day 00 vs Day 45 Bougainvillea air-layering comparison slider",
+          title: "45-Day Propagation Lab",
+          cap: "Pointer-captured macro split slider showing cambium bark incision evolving into a mature fibrous root ball.",
+          w: 1280,
+          h: 800,
+        },
+        {
+          img: "/shots/floracare/nursery-gallery.jpg",
+          alt: "Living Specimen Archive displaying three Bougainvillea cultivars from Ninoto's Dimapur bench with natural petal palette chips",
+          title: "Living Nursery Gallery",
+          cap: "Homegrown Dimapur specimen archive with authentic studio tags, natural bloom palettes, full-res lightbox and instant photo publishing.",
+          w: 1280,
+          h: 800,
+        },
+        {
+          img: "/shots/floracare/storefront.jpg",
+          alt: "FloraCare curated vessels and live specimens storefront with category filters and search",
+          title: "Storefront Catalog & Macro Specs",
+          cap: "Searchable 9-item catalog across vessels, live Bougainvilleas, 3-year bonsai trunks and monsoon potting mixes.",
+          w: 1280,
+          h: 800,
+        },
+        {
+          img: "/shots/floracare/botanical-bag.jpg",
+          alt: "Slide-over Botanical Bag drawer with itemized WhatsApp order summary and gardening level selector",
+          title: "Zero-Fee WhatsApp Checkout",
+          cap: "Persistent Botanical Bag compiling itemized ₹ totals, fulfillment mode and gardening level into a ready-to-send WhatsApp brief.",
+          w: 1280,
+          h: 800,
+        },
+        {
+          img: "/shots/floracare/consultations.jpg",
+          alt: "Dark basalt Hydroponics, Nursery Advisory and Training portal with selectable service tiers and direct WhatsApp booking form",
+          title: "Hydroponics & Consultation Portal",
+          cap: "Deep basalt section pairing Certified Master Trainer credentials with structured WhatsApp booking for farms, nurseries and workshops.",
+          w: 1280,
+          h: 800,
+        },
+      ],
+    },
+    problem: [
+      "Ninoto Achumi runs both a personal horticultural practice — specializing in multi-grafted Bougainvilleas, 45-day air layering and certified hydroponic farm training — and FLORACARE Garden Needs, a physical planter and plant studio in Khermahal, Dimapur. He needed one digital flagship that carried both his founder credibility and a working storefront without feeling like a generic ecommerce template.",
+      "Standard checkout platforms solve the wrong problem for a regional specialty nursery: payment gateways skim fees, rigid inventory tables break when every mature bonsai trunk is a one-of-one living specimen, and buyers in Northeast India already prefer confirming plant health, pot pairing and local pickup over WhatsApp.",
+    ],
+    built: [
+      {
+        title: "Archival botanical design system & Stem-Growth Timeline",
+        body: "Engineered a tactile visual language in Tailwind CSS v4 (parchment #FAF8F5, deep basalt #14241F, raw terracotta #C8684C, bract magenta #9E2A5B), self-hosted Cormorant Garamond and Plus Jakarta Sans via @fontsource, a 3.5% SVG fractal-noise paper grain overlay, letterpress inset shadows, and a Framer Motion useScroll/useSpring vertical SVG stem that grows alongside five biographical chapters and four verified credentials.",
+      },
+      {
+        title: "Interactive 45-Day Propagation Lab & Living Nursery Gallery",
+        body: "Built a pointer-captured split comparison slider (Day 0 cambium incision vs Day 45 root ball harvest) with preset views and a range slider, backed by four propagation discipline cards and a Living Specimen Archive displaying real Dimapur nursery photography, natural bloom hex palettes and a full-resolution lightbox.",
+      },
+      {
+        title: "Multi-variant storefront catalog with Macro & Specs modal",
+        body: "Structured nine products across four categories (FloraCare Vessels, Live Bougainvillea, Bonsai Specimens, Care Essentials) with real-time search, category counts, size/pairing variant pricing, stock status badges and a Macro & Specs modal detailing surface porosity, drainage and monsoon-safe soil mixes.",
+      },
+      {
+        title: "Persistent Botanical Bag & WhatsApp conversational commerce",
+        body: "Implemented a Zustand persist store powering a floating bag bar and slide-over Botanical Bag drawer. Buyers pick quantities, city/state, gardening experience level (so Ninoto attaches a custom care sheet) and studio pickup vs regional delivery; src/lib/whatsapp.ts formats itemized ₹ orders, live specimen availability checks and hydroponic consultation briefs into verified wa.me payloads with message preview and 1-tap copy.",
+      },
+      {
+        title: "In-browser Founder Studio, Field Notes reader & business-card footer",
+        body: "Added a 3-tab Founder Studio modal so Ninoto can update base prices and stock statuses live, publish fresh flower photos straight from his phone via FileReader into the gallery, and export a JSON catalog snapshot. Rounded out with a 3-issue Botanical Journal reader modal and a tactile blush-clay footer faithfully echoing his physical Khermahal business card.",
+      },
+    ],
+    decision: {
+      title: "Replace payment gateways and a paid CMS with structured WhatsApp checkout and JSON snapshots",
+      body: [
+        "Bolting Stripe/Razorpay and a hosted headless CMS onto a single-founder nursery would have created recurring SaaS bills, login friction and stale live-plant listings. Living specimens are not identical SKUs — customers want to verify current bloom flush, ask for terracotta pot pairing advice, and arrange pickup in Dimapur or regional dispatch directly with the grower.",
+        "By making WhatsApp Business the native checkout transport (with formatted itemized payloads, care-sheet tagging and clipboard fallback) and shipping an in-browser Founder Studio that exports clean JSON snapshots matching src/data/catalog.ts, the entire platform runs at $0/month on static-friendly Next.js hosting while leaving a clean migration path to Google Sheets or Sanity whenever the catalog outgrows repo updates.",
+      ],
+    },
+    result: [
+      "Delivered a complete, zero-commission freelance client platform uniting personal horticultural credentials, interactive botanical education, a curated storefront, hydroponic consultation booking and self-service stock management in one cohesive Next.js 15 application.",
+      "Demonstrates end-to-end independent client execution — from translating a physical business card and real nursery photos into a bespoke design token system to choosing pragmatic, zero-overhead commerce architecture tailored to how the client's customers actually buy.",
+    ],
+    facts: [
+      ["Client", "Ninoto Achumi · FLORACARE Garden Needs (Independent freelance project)"],
+      ["Location", "A.H. Road, Khermahal, Dimapur, Nagaland"],
+      ["Commerce model", "0% platform fee · Structured WhatsApp Business checkout & consultation booking"],
+      ["Catalog & editorial", "9 multi-variant products · 4 categories · 5-chapter scroll timeline · 3 field-note essays"],
+      ["Self-service tooling", "Founder Studio modal — live price/stock edits, FileReader photo publishing & JSON CMS export"],
+      ["Stack", "Next.js 15 · React 19 · TypeScript · Tailwind CSS v4 · Framer Motion · Zustand · Lucide"],
+    ],
+    links: [
+      { label: "Source on GitHub", href: "https://github.com/Shreyanskumarsingh20/Floracare" },
+    ],
+    status: "Delivered as an independent freelance client build for FLORACARE & Ninoto Achumi. Open source on GitHub.",
+    keywords: [
+      "FloraCare",
+      "Ninoto Achumi",
+      "Next.js 15 editorial storefront",
+      "WhatsApp conversational checkout",
+      "Zustand persistent cart",
+      "Framer Motion scroll timeline",
+      "freelance client project Shreyansh Kumar Singh",
+    ],
+    updated: "2026-12-16",
+  },
+  {
     slug: "track-my-happiness",
     title: "TrackMyHappiness — Global Parcel Tracker (Mobile & Web)",
     description:

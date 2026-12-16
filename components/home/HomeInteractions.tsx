@@ -220,7 +220,7 @@ export default function HomeInteractions() {
     // ==========================================================================
     console.log("%cShreyansh Kumar Singh — THE RANGE", "color:#FFC000;font-size:20px;font-weight:700;font-family:monospace;");
     console.log(
-      "%cTen repositories. One stack. If you're reading this, you already know how to find things that aren't obvious.",
+      "%cEleven repositories. One stack. If you're reading this, you already know how to find things that aren't obvious.",
       "color:#90e0ef;font-size:12px;font-family:monospace;"
     );
     console.log(
@@ -526,7 +526,7 @@ export default function HomeInteractions() {
       if (!cmd) return;
       const lc = cmd.toLowerCase();
       if (lc === "help") termPrint(cmd, TERM_HELP);
-      else if (lc === "whoami") termPrint(cmd, "shreyansh-kumar-singh — engineer. ten repositories, one stack.");
+      else if (lc === "whoami") termPrint(cmd, "shreyansh-kumar-singh — engineer. eleven repositories, one stack.");
       else if (lc === "ls" || lc === "ls range" || lc === "ls projects")
         termPrint(cmd, PROJECTS.map((p) => p.n + "  " + p.name).join("\n"));
       else if (lc === "ls sims")

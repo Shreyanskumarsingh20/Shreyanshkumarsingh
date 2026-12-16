@@ -20,19 +20,19 @@ import { SITE_URL, PERSON_ID, WEBSITE_ID, OG_BASE } from "@/lib/site";
 import { graph, coreNodes, employmentRole, breadcrumbs, plain } from "@/lib/jsonld";
 
 const DESCRIPTION =
-  "Shreyansh Kumar Singh, AI & full-stack engineer, at RamanByte Pune since January 2023: ASP.NET Core, SQL Server, Angular and Flutter in production.";
+  "Shreyansh Kumar Singh, AI & full-stack engineer: at RamanByte Pune since January 2023 (.NET, SQL Server, Angular, Flutter) plus independent client delivery (FloraCare).";
 
 export const metadata: Metadata = {
   title: { absolute: "Experience — Shreyansh Kumar Singh, AI & Full-Stack Engineer" },
   description: DESCRIPTION,
-  keywords: ["Shreyansh Kumar Singh experience", "RamanByte", "ASP.NET Core developer", "Angular developer Pune", "Flutter developer", "SQL Server", "Classroom+"],
+  keywords: ["Shreyansh Kumar Singh experience", "RamanByte", "ASP.NET Core developer", "Angular developer Pune", "Flutter developer", "SQL Server", "Classroom+", "FloraCare freelance"],
   alternates: { canonical: "/experience", types: { "text/markdown": "/experience.md" } },
   openGraph: { ...OG_BASE,
     type: "profile",
     url: "/experience",
     title: "Experience — Shreyansh Kumar Singh",
     description:
-      "At RamanByte since January 2023 — full-stack .NET + Angular, shipped to production. Case studies: PIBM's A Journal of Management, Classroom+, Dada Udyogini, Vidur.",
+      "At RamanByte since January 2023 (.NET + Angular + Flutter) plus independent client delivery. Case studies: PIBM's A Journal of Management, Classroom+, Dada Udyogini, Vidur, FloraCare.",
   },
   twitter: {
     card: "summary_large_image",
@@ -51,7 +51,7 @@ const jsonLd = graph(
     isPartOf: { "@id": WEBSITE_ID },
     about: { "@id": PERSON_ID },
     author: { "@id": PERSON_ID },
-    dateModified: "2026-10-08",
+    dateModified: "2026-12-16",
     breadcrumb: breadcrumbs([
       { name: "Home", path: "/" },
       { name: "Experience", path: "/experience" },
@@ -193,19 +193,20 @@ export default function ExperiencePage() {
         <CaseStudy key={c.id} c={c} />
       ))}
 
-      {/* ============================================================ ALSO AT RAMANBYTE */}
+      {/* ============================================================ MORE CLIENT WORK */}
       <section className="more shell shell--exp">
-        <h2 className="rise">More RamanByte projects</h2>
+        <h2 className="rise">More production &amp; client work</h2>
         <p className="more-note rise">
-          Six case studies are written up so far. More RamanByte work is
-          being documented and can be discussed on request.
+          Seven case studies are written up so far — six production deliveries at
+          RamanByte plus FloraCare as an independent freelance client build. More
+          work is being documented and can be discussed on request.
         </p>
         <div className="more-grid" style={{ gridTemplateColumns: "1fr", maxWidth: 420 }}>
           <div className="slot rise">
             <span className="plus">+</span>
-            <span className="no mono">07</span>
+            <span className="no mono">08</span>
             <h3>Next case study in progress</h3>
-            <p>Another RamanByte build is being written up. Ask about it directly.</p>
+            <p>Another production or freelance client build is being written up. Ask about it directly.</p>
             <Link className="drop" href="/contact">
               Contact Shreyansh →
             </Link>
@@ -215,7 +216,7 @@ export default function ExperiencePage() {
 
       {/* ============================================================ TECH */}
       <section className="tech shell shell--exp">
-        <h2 className="rise">Tech stack used at RamanByte</h2>
+        <h2 className="rise">Tech stack across client work</h2>
         <div className="tech-grid">
           {EXP_TECH_GROUPS.map((g, i) => (
             <div className="tech-group rise" style={{ transitionDelay: `${i * 60}ms` }} key={g.label}>

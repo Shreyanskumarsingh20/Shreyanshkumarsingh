@@ -13,7 +13,7 @@ import { graph, coreNodes, pageNode } from "@/lib/jsonld";
 // confirmed (RamanByte only; Sarthi without the bank's name; no phone in the
 // HTML — it's on /contact and in the PDF, which is served noindex).
 
-const UPDATED = "2026-11-26";
+const UPDATED = "2026-12-16";
 const TITLE = "Résumé — Shreyansh Kumar Singh, AI & Full-Stack Engineer";
 const DESCRIPTION =
   "Résumé of Shreyansh Kumar Singh, AI & full-stack engineer at RamanByte since 2023: ASP.NET Core, Angular, Flutter, SQL Server, RAG. PDF download.";
@@ -39,7 +39,7 @@ const jsonLd = graph(
 const SKILLS: [string, string][] = [
   ["Languages", "C#, TypeScript, JavaScript, Python, Dart, SQL, HTML, CSS/SCSS"],
   ["Back end", "ASP.NET Core 8, ASP.NET Web API, REST APIs, Entity Framework Core, Clean Architecture, SignalR, FastAPI, Pydantic, SQLAlchemy"],
-  ["Front end", "Angular 16–18 (RxJS, Signals, Reactive Forms, Angular Material), React 19, Next.js, Tailwind CSS, Bootstrap 5"],
+  ["Front end", "Angular 16–18 (RxJS, Signals, Reactive Forms, Angular Material), React 19, Next.js, Tailwind CSS, Zustand, Framer Motion, Bootstrap 5"],
   ["Mobile", "React Native, Expo, Expo Router, Flutter, Dart, flutter_bloc, go_router, Firebase SDK, Google Maps SDK"],
   ["Databases", "SQL Server, PostgreSQL, Redis, Supabase, Neon, Prisma, Drizzle"],
   ["AI / ML", "RAG pipelines, embeddings and vector retrieval, LLM agent loops, Groq, Gemini, Ollama, OCR (Tesseract)"],
@@ -133,6 +133,16 @@ export default function ResumePage() {
               </ul>
             </div>
           ))}
+          <h3>
+            Independent Freelance Client Work <span>2026</span>
+          </h3>
+          <div className="resume-role-block">
+            <h4>FLORACARE &amp; Ninoto Achumi — botanical portfolio &amp; storefront (Next.js 15, React 19, TypeScript, Tailwind v4, Framer Motion, Zustand)</h4>
+            <ul>
+              <li>Designed and shipped an archival editorial storefront for a Dimapur nursery and Certified Hydroponic Master Trainer with a scroll-linked 5-chapter SVG stem timeline and interactive 45-day propagation comparison lab.</li>
+              <li>Built a persistent Zustand Botanical Bag compiling itemized ₹ orders, gardening experience tiers and pickup/dispatch preferences into 0%-fee WhatsApp Business checkout payloads alongside a 3-tab Founder Studio for live price/stock edits, nursery photo uploads and JSON CMS export.</li>
+            </ul>
+          </div>
         </section>
 
         <section>

@@ -7,9 +7,9 @@ import type { CSSVarStyle } from "@/lib/css-vars";
 import Lightbox from "@/components/experience/Lightbox";
 
 /**
- * Multi-screen phone-bezel gallery for product portfolio pages. Renders
- * retina-captured mobile screens in crisp dark device frames with click-to-zoom
- * Lightbox inspection.
+ * Multi-screen device gallery for product portfolio pages. Renders retina-
+ * captured mobile screens in phone bezels or desktop web views in browser
+ * frames, with click-to-zoom Lightbox inspection.
  */
 export default function ProductScreenGallery({
   gallery,
@@ -19,6 +19,8 @@ export default function ProductScreenGallery({
   accent: string;
 }) {
   const [lightboxItem, setLightboxItem] = useState<ProductScreen | null>(null);
+  const first = gallery.items[0];
+  const isBrowser = Boolean(first && first.w > first.h);
 
   return (
     <figure className="psg-wrap" style={{ "--accent": accent } as CSSVarStyle}>
@@ -27,12 +29,24 @@ export default function ProductScreenGallery({
         <span className="psg-count">{gallery.count}</span>
       </div>
 
-      <div className="psg-grid">
+      <div className={`psg-grid${isBrowser ? " psg-grid--browser" : ""}`}>
         {gallery.items.map((item, i) => (
-          <div className="psg-card rise" key={item.img} style={{ transitionDelay: `${(i % 3) * 60}ms` }}>
-            <div className="psg-bezel">
+          <div
+            className="psg-card rise"
+            key={item.img}
+            style={{ transitionDelay: `${(i % (isBrowser ? 2 : 3)) * 60}ms` }}
+          >
+            <div className={`psg-bezel${isBrowser ? " psg-bezel--browser" : ""}`}>
               <div className="psg-bezel-bar" aria-hidden="true">
-                <span className="psg-pill" />
+                {isBrowser ? (
+                  <span className="psg-browser-dots">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                ) : (
+                  <span className="psg-pill" />
+                )}
               </div>
               <button
                 type="button"
@@ -45,7 +59,11 @@ export default function ProductScreenGallery({
                   alt={item.alt}
                   width={item.w}
                   height={item.h}
-                  sizes="(max-width: 640px) 84vw, (max-width: 1040px) 42vw, 310px"
+                  sizes={
+                    isBrowser
+                      ? "(max-width: 720px) 92vw, 540px"
+                      : "(max-width: 640px) 84vw, (max-width: 1040px) 42vw, 310px"
+                  }
                 />
                 <span className="psg-zoom-pill mono" aria-hidden="true">
                   Inspect ↗
@@ -67,7 +85,7 @@ export default function ProductScreenGallery({
         <Lightbox
           src={lightboxItem.img}
           alt={lightboxItem.alt}
-          phone
+          phone={!isBrowser}
           onClose={() => setLightboxItem(null)}
         />
       )}
