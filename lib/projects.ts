@@ -1,6 +1,6 @@
 import { repo } from "@/lib/site";
 
-// THE RANGE — the eleven project cards. Every field traces back to the
+// THE RANGE — the thirteen project cards. Every field traces back to the
 // project's own real repository/design tokens (see RESEARCH.md /
 // CHANGELOG.md for provenance) — nothing here is invented.
 
@@ -68,6 +68,56 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     n: "01",
+    slug: "shiro-local-voice-companion",
+    name: "SHIRO",
+    ref: "2612.AI.12",
+    domain: "VOICE AI · DESKTOP",
+    domColor: "gold",
+    accent: "#C8BBFF",
+    line: "A 100% offline Windows 11 voice companion — hold F8 for raw Whisper dictation or F9 for constraint-checked Qwen 3.5 prompt structuring, typed straight at the caret without touching your clipboard.",
+    figs: [
+      ["100%", "Offline CPU inference"],
+      ["0", "Clipboard overwrites"],
+      ["6", "Live procedural moods"],
+    ],
+    stack: ["Python", "faster-whisper", "Qwen 3.5 0.8B", "llama.cpp", "Win32 API", "Pillow"],
+    url: repo("ShiroMyTrancriptionBotot"),
+    art: {
+      kind: "scrollable",
+      chromeLabel: "shiro — local Windows 11 voice companion · 100% offline",
+      img: "/shots/shiro-real.png",
+      alt: "Shiro floating Windows 11 voice companion showing its starlight mascot, Clean/Prompt hotkey cards, four procedural moods rendered from shiro.py, and Clean vs. Prompt local pipeline",
+      w: 900,
+      h: 1220,
+    },
+  },
+  {
+    n: "02",
+    slug: "beyond-imagination-photography-exhibition",
+    name: "BEYOND IMAGINATION",
+    ref: "2612.SPT.13",
+    domain: "EXHIBITION · WEBGL",
+    domColor: "gold",
+    accent: "#C89B6A",
+    line: "A living digital photography exhibition ('Beyond the Frame') spanning seven optical worlds — custom Three.js GLSL silver-halide grain, dynamic ambient wall light, 8× darkroom loupe, Print Room and an EXIF-verified Studio CMS.",
+    figs: [
+      ["7", "Distinct optical worlds"],
+      ["8×", "Darkroom optical loupe"],
+      ["0", "Fabricated EXIF fields"],
+    ],
+    stack: ["Next.js 15", "React 19", "Three.js", "GSAP", "Lenis", "sharp", "exifr"],
+    url: repo("BeyondTheFrame"),
+    art: {
+      kind: "scrollable",
+      chromeLabel: "beyond imagination (beyond the frame) — seven photographic worlds",
+      img: "/shots/beyondimagination-real.jpg",
+      alt: "Beyond Imagination (Beyond the Frame) live digital photography exhibition homepage showing First Exposure hero, Seven Photography Worlds directory and Anatomy of a Single Exposure monograph",
+      w: 900,
+      h: 2883,
+    },
+  },
+  {
+    n: "03",
     slug: "floracare-botanical-storefront",
     name: "FLORACARE",
     ref: "2611.COM.11",
@@ -92,7 +142,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    n: "02",
+    n: "04",
     slug: "track-my-happiness",
     name: "TRACKMYHAPPINESS",
     ref: "2611.MOB.10",
@@ -117,7 +167,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    n: "03",
+    n: "05",
     slug: "collectors-pulse-ai-newsroom",
     name: "THE COLLECTOR'S PULSE",
     ref: "2606.EDT.06",
@@ -142,7 +192,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    n: "04",
+    n: "06",
     slug: "nythera-ai-penetration-testing-agent",
     name: "NYTHERA",
     ref: "2607.SEC.02",
@@ -167,7 +217,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    n: "05",
+    n: "07",
     slug: "sarthi-rag-banking-copilot",
     name: "SARTHI",
     ref: "2607.AI.03",
@@ -195,7 +245,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    n: "06",
+    n: "08",
     slug: "antarang-3d-art-museum-react-three-fiber",
     name: "ANTARANG",
     ref: "2607.SPT.04",
@@ -224,7 +274,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    n: "07",
+    n: "09",
     slug: "bookverse-ai-book-summaries",
     name: "BOOKVERSE AI",
     ref: "2607.PRD.05",
@@ -249,7 +299,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    n: "08",
+    n: "10",
     slug: "the-evolution-physics-simulators",
     name: "THE EVOLUTION",
     ref: "2607.SIM.01",
@@ -304,7 +354,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    n: "09",
+    n: "11",
     slug: "vaultiq-dotnet-angular-clean-architecture",
     name: "VAULTIQ",
     ref: "2606.PLT.07",
@@ -329,7 +379,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    n: "10",
+    n: "12",
     slug: "hallogenai-multi-agent-bug-fix-verification",
     name: "HALLOGENAI",
     ref: "2607.VER.08",
@@ -361,7 +411,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    n: "11",
+    n: "13",
     slug: "revuelto-scroll-canvas-animation",
     name: "REVUELTO: ASSEMBLED",
     ref: "2609.MOT.09",

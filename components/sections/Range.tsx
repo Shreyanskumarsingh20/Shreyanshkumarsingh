@@ -32,7 +32,7 @@ export default function Range() {
         </h2>
         <Link className="apex-only ax-index" href="/projects">Project index ↗</Link>
         <p className="classic-only rise measure" style={{ transitionDelay: "60ms" }}>
-          Eleven AI and full-stack projects by Shreyansh Kumar Singh — THE
+          Thirteen AI and full-stack projects by Shreyansh Kumar Singh — THE
           RANGE. Every repository below is real: the reference numbers are derived
           from commit dates (<span className="mono">YYMM.CODE.serial</span>),
           not invented. Keep scrolling — each project pins to the top of the

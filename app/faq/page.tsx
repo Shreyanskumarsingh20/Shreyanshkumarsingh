@@ -11,7 +11,7 @@ import { graph, coreNodes, pageNode } from "@/lib/jsonld";
 // links here). Answers sit in native <details> elements, so the full text is
 // in the HTML for crawlers and AI agents and works without JavaScript.
 
-const UPDATED = "2026-12-16";
+const UPDATED = "2026-12-18";
 const TITLE = "FAQ — Shreyansh Kumar Singh, AI & Full-Stack Engineer";
 const DESCRIPTION =
   "Direct answers about Shreyansh Kumar Singh, AI & full-stack engineer: who he is, his AI projects, RamanByte experience, education and availability.";

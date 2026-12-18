@@ -41,7 +41,7 @@ const handler = createMcpHandler(
       {
         title: "List projects",
         description:
-          "The eleven independent projects (slug, name, domain, one-line description, stack, case-study URL, source URL when public). Pass a slug to get_project for the full case study.",
+          "The thirteen independent projects (slug, name, domain, one-line description, stack, case-study URL, source URL when public). Pass a slug to get_project for the full case study.",
         inputSchema: z.object({}),
         annotations: READ_ONLY,
       },

@@ -8,6 +8,12 @@ import Wave from "@/components/apex/Wave";
 import JsonLd from "@/components/JsonLd";
 import ProductWalkthrough from "@/components/projects/ProductWalkthrough";
 import ProductScreenGallery from "@/components/projects/ProductScreenGallery";
+import ProductMetricsStrip from "@/components/projects/ProductMetricsStrip";
+import UnderTheHoodGrid from "@/components/projects/UnderTheHoodGrid";
+import HonestStatusSplit from "@/components/projects/HonestStatusSplit";
+import ShiroShowcase from "@/components/projects/ShiroShowcase";
+import BeyondImaginationShowcase from "@/components/projects/BeyondImaginationShowcase";
+import type { CSSVarStyle } from "@/lib/css-vars";
 import { PROJECTS, projectBySlug, projectHref, projectImage } from "@/lib/projects";
 import { CASE_STUDIES, caseStudyBySlug } from "@/lib/case-studies";
 import { RESEARCH_CASES } from "@/lib/research";
@@ -57,7 +63,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
     { name: displayName, path },
   ];
   const repo = cs.links?.find((l) => l.href.includes("github.com"));
-  const isProductShowcase = Boolean(cs.howItWorks?.length || cs.gallery);
+  const isProductShowcase = Boolean(cs.howItWorks?.length || cs.gallery || cs.showcase);
   let sectionNo = 0;
   const nextSection = () => String(++sectionNo).padStart(2, "0");
 
@@ -102,17 +108,31 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
       {p.slug === "revuelto-scroll-canvas-animation" && <ApexRevuelto />}
       <article>
         {p.slug === "revuelto-scroll-canvas-animation" && <Wave returning />}
-        <header className="pg-hero shell shell--page">
+        <header className="pg-hero shell shell--page" style={{ "--accent": p.accent } as CSSVarStyle}>
           <p className="pg-kicker mono rise now">
             {isProductShowcase ? "Product portfolio" : "Case study"} · {p.domain} · {p.ref}
           </p>
           <h1 className="pg-h1 rise now" style={{ animationDelay: "60ms" }}>
-            {cs.h1}
+            {cs.editorialTitle ? (
+              <>
+                {cs.editorialTitle.lead}{" "}
+                <span className="cs-h1-accent">{cs.editorialTitle.accent}</span>
+              </>
+            ) : (
+              cs.h1
+            )}
           </h1>
           <div className="cs-tldr rise now" style={{ animationDelay: "120ms" }}>
             <p className="cs-tldr-q">{cs.question}</p>
             <p>{cs.tldr}</p>
           </div>
+          {cs.heroPills && cs.heroPills.length > 0 && (
+            <ul className="cs-hero-pills mono rise now" style={{ animationDelay: "150ms" }}>
+              {cs.heroPills.map((pill) => (
+                <li key={pill}>{pill}</li>
+              ))}
+            </ul>
+          )}
           <p className="pg-meta">
             By <Link href="/about">Shreyansh Kumar Singh</Link> · Updated{" "}
             <time dateTime={cs.updated}>
@@ -131,6 +151,14 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             </div>
           )}
         </header>
+
+        {cs.metrics && cs.metrics.items.length > 0 && (
+          <ProductMetricsStrip
+            items={cs.metrics.items}
+            accent={p.accent}
+            tagline={cs.metrics.tagline}
+          />
+        )}
 
         {img && (
           <figure className="cs-shot shell shell--page rise">
@@ -151,6 +179,28 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           </dl>
         </section>
 
+        {cs.showcase === "shiro" && (
+          <section className="pg-section shell shell--page" id="interactive-showcase" style={{ "--accent": p.accent } as CSSVarStyle}>
+            <h2 className="pg-h2 rise">
+              <small>{nextSection()} — MEET SHIRO &amp; TRY IT</small>
+              A night-sky sprite,{" "}
+              <span className="cs-h1-accent">and a local dictation sandbox.</span>
+            </h2>
+            <ShiroShowcase />
+          </section>
+        )}
+
+        {cs.showcase === "beyondimagination" && (
+          <section className="pg-section shell shell--page" id="interactive-showcase" style={{ "--accent": p.accent } as CSSVarStyle}>
+            <h2 className="pg-h2 rise">
+              <small>{nextSection()} — SEVEN WORLDS &amp; DARKROOM</small>
+              Seven photographic worlds,{" "}
+              <span className="cs-h1-accent">each with its own light.</span>
+            </h2>
+            <BeyondImaginationShowcase />
+          </section>
+        )}
+
         {cs.howItWorks && cs.howItWorks.length > 0 && (
           <section className="pg-section shell shell--page" id="how-it-works">
             <h2 className="pg-h2 rise">
@@ -166,6 +216,32 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
               <small>{nextSection()} — PRODUCT SCREENS</small>Inside {displayName}
             </h2>
             <ProductScreenGallery gallery={cs.gallery} accent={p.accent} />
+          </section>
+        )}
+
+        {cs.underTheHood && (
+          <section className="pg-section shell shell--page" id="under-the-hood" style={{ "--accent": p.accent } as CSSVarStyle}>
+            <h2 className="pg-h2 rise">
+              <small>{nextSection()} — {cs.underTheHood.kicker}</small>
+              {cs.underTheHood.headingLead}{" "}
+              <span className="cs-h1-accent">{cs.underTheHood.headingAccent}</span>
+            </h2>
+            <UnderTheHoodGrid
+              cards={cs.underTheHood.cards}
+              accent={p.accent}
+              chips={cs.underTheHood.chips}
+            />
+          </section>
+        )}
+
+        {cs.honestStatus && (
+          <section className="pg-section shell shell--page" id="honest-status" style={{ "--accent": p.accent } as CSSVarStyle}>
+            <h2 className="pg-h2 rise">
+              <small>{nextSection()} — {cs.honestStatus.kicker}</small>
+              {cs.honestStatus.headingLead}{" "}
+              <span className="cs-h1-accent">{cs.honestStatus.headingAccent}</span>
+            </h2>
+            <HonestStatusSplit data={cs.honestStatus.data} accent={p.accent} />
           </section>
         )}
 

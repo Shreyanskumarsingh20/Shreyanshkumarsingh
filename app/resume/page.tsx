@@ -13,7 +13,7 @@ import { graph, coreNodes, pageNode } from "@/lib/jsonld";
 // confirmed (RamanByte only; Sarthi without the bank's name; no phone in the
 // HTML — it's on /contact and in the PDF, which is served noindex).
 
-const UPDATED = "2026-12-16";
+const UPDATED = "2026-12-18";
 const TITLE = "Résumé — Shreyansh Kumar Singh, AI & Full-Stack Engineer";
 const DESCRIPTION =
   "Résumé of Shreyansh Kumar Singh, AI & full-stack engineer at RamanByte since 2023: ASP.NET Core, Angular, Flutter, SQL Server, RAG. PDF download.";

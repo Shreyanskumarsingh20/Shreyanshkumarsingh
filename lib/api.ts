@@ -330,6 +330,9 @@ export function search(query: string, limit = 5): z.infer<typeof SearchResultsSc
       text: [
         c.tldr,
         ...(c.howItWorks?.map((s) => `${s.title}. ${s.summary} ${s.detail}`) ?? []),
+        ...(c.underTheHood?.cards.map((u) => `${u.title}. ${u.body} ${u.thesis}`) ?? []),
+        ...(c.honestStatus?.data.today ?? []),
+        ...(c.honestStatus?.data.limits ?? []),
         ...c.problem,
         ...c.built.map((b) => `${b.title}. ${b.body}`),
         ...c.decision.body,
@@ -371,7 +374,7 @@ export function contact(): z.infer<typeof ContactSchema> {
 /** Every endpoint, for the index response, the OpenAPI document and /developers. */
 export const ENDPOINTS = [
   { path: "/profile", operationId: "getProfile", summary: "Get his profile", description: "Who Shreyansh Kumar Singh is: summary, role, location, current employer, education, availability, expertise and profile links. Start here.", schema: ProfileSchema },
-  { path: "/projects", operationId: "listProjects", summary: "List projects", description: "The eleven independent projects with stack, case-study URL and source URL when public.", schema: ProjectListSchema },
+  { path: "/projects", operationId: "listProjects", summary: "List projects", description: "The thirteen independent projects with stack, case-study URL and source URL when public.", schema: ProjectListSchema },
   { path: "/projects/{slug}", operationId: "getProject", summary: "Get a project case study", description: "One project's full case study: problem, what he built, the hardest decision, the result, facts, research findings and links.", schema: ProjectSchema },
   { path: "/experience", operationId: "getExperience", summary: "Get professional experience", description: "His production work at RamanByte Pvt. Ltd., Pune, since January 2023 plus independent freelance client delivery (FloraCare): company facts, how the work runs, and seven case studies.", schema: ExperienceSchema },
   { path: "/skills", operationId: "getSkills", summary: "Get skills", description: "Skills grouped by area, each linked to the work that evidences it.", schema: SkillsSchema },

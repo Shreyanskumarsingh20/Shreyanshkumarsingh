@@ -44,9 +44,13 @@ export const SKILL_GROUPS: SkillGroup[] = [
         evidence: [pj("bookverse-ai-book-summaries", "BookVerse AI")],
       },
       {
-        name: "Groq, Gemini, Ollama",
-        detail: "Hosted and local models, chosen by cost and reliability.",
-        evidence: [pj("collectors-pulse-ai-newsroom", "The Collector's Pulse"), pj("bookverse-ai-book-summaries", "BookVerse AI")],
+        name: "Groq, Gemini, Ollama · llama.cpp · Whisper",
+        detail: "Hosted and 100% offline local models (including faster-whisper and Qwen 3.5 0.8B), chosen by cost, latency and privacy.",
+        evidence: [
+          pj("shiro-local-voice-companion", "Shiro"),
+          pj("collectors-pulse-ai-newsroom", "The Collector's Pulse"),
+          pj("bookverse-ai-book-summaries", "BookVerse AI"),
+        ],
       },
       { name: "OCR (Tesseract)", detail: "Text extraction feeding document pipelines." },
     ],
@@ -68,9 +72,13 @@ export const SKILL_GROUPS: SkillGroup[] = [
       },
       { name: "SignalR", detail: "Real-time orchestration of the DadaLoad load-test fleet.", evidence: [xp("case-5", "Dada Udyogini")] },
       {
-        name: "Python · FastAPI · Pydantic v2 · SQLAlchemy",
-        detail: "Agent back ends and security tooling.",
-        evidence: [pj("hallogenai-multi-agent-bug-fix-verification", "HallogenAI"), pj("nythera-ai-penetration-testing-agent", "Nythera")],
+        name: "Python · FastAPI · Pydantic v2 · SQLAlchemy · Win32",
+        detail: "Agent back ends, security tooling, and offline Windows desktop systems with direct Win32 caret input.",
+        evidence: [
+          pj("shiro-local-voice-companion", "Shiro"),
+          pj("hallogenai-multi-agent-bug-fix-verification", "HallogenAI"),
+          pj("nythera-ai-penetration-testing-agent", "Nythera"),
+        ],
       },
       {
         name: "Node.js · Express · Zod",
@@ -92,8 +100,9 @@ export const SKILL_GROUPS: SkillGroup[] = [
       },
       {
         name: "Next.js (App Router) · React 19 · TypeScript",
-        detail: "Six Next.js projects, from RAG and an AI-curated newsroom to a founder-led botanical storefront.",
+        detail: "Seven Next.js projects, from RAG and an AI newsroom to a WebGL photography exhibition and botanical storefront.",
         evidence: [
+          pj("beyond-imagination-photography-exhibition", "Beyond Imagination"),
           pj("floracare-botanical-storefront", "FloraCare"),
           pj("sarthi-rag-banking-copilot", "Sarthi"),
           pj("collectors-pulse-ai-newsroom", "The Collector's Pulse"),
@@ -106,8 +115,9 @@ export const SKILL_GROUPS: SkillGroup[] = [
       },
       {
         name: "GSAP · Lenis · Framer Motion",
-        detail: "Scroll-driven motion and SVG path choreography without scroll-jacking.",
+        detail: "Scroll-driven motion, per-world choreography and SVG path drawing without scroll-jacking.",
         evidence: [
+          pj("beyond-imagination-photography-exhibition", "Beyond Imagination"),
           pj("revuelto-scroll-canvas-animation", "Revuelto"),
           pj("floracare-botanical-storefront", "FloraCare"),
         ],
@@ -152,9 +162,12 @@ export const SKILL_GROUPS: SkillGroup[] = [
     summary: "Walkable spaces and simulations, tuned for perceived smoothness.",
     skills: [
       {
-        name: "React Three Fiber · Three.js",
-        detail: "A walkable 3D museum of Indian and world art.",
-        evidence: [pj("antarang-3d-art-museum-react-three-fiber", "Antarang")],
+        name: "React Three Fiber · Three.js · GLSL",
+        detail: "A walkable 3D art museum and a custom GLSL silver-halide photography exhibition.",
+        evidence: [
+          pj("beyond-imagination-photography-exhibition", "Beyond Imagination"),
+          pj("antarang-3d-art-museum-react-three-fiber", "Antarang"),
+        ],
       },
       {
         name: "Canvas 2D · N-body & particle simulation",

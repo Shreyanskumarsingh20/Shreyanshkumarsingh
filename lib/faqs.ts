@@ -23,7 +23,7 @@ export const FAQS: Faq[] = [
     group: "About",
     home: true,
     q: "Who is Shreyansh Kumar Singh?",
-    a: "Shreyansh Kumar Singh is an AI and full-stack engineer based in Pune, India. He builds AI-native systems — RAG pipelines, LLM agent loops, autonomous security tooling — and has been a full-stack developer at RamanByte since January 2023, shipping production .NET, SQL Server and Angular software. This site, THE RANGE, is eleven of his repositories stacked into one scroll.",
+    a: "Shreyansh Kumar Singh is an AI and full-stack engineer based in Pune, India. He builds AI-native systems — RAG pipelines, LLM agent loops, offline local voice AI and autonomous security tooling — and has been a full-stack developer at RamanByte since January 2023, shipping production .NET, SQL Server and Angular software. This site, THE RANGE, is thirteen of his repositories stacked into one scroll.",
   },
   {
     id: "where-is-shreyansh-based",
@@ -42,7 +42,7 @@ export const FAQS: Faq[] = [
     group: "Work",
     home: true,
     q: "What AI systems has Shreyansh built?",
-    a: "Four AI systems where the model is load-bearing, not decorative: Sarthi, Nythera, HallogenAI and BookVerse AI. Sarthi is an AI relationship-manager copilot for banking — RAG and document intelligence — followed by a written audit of its own P0 holes. Nythera is an autonomous penetration-testing platform that validates every finding before it reports it. HallogenAI uses eight specialized agents to re-verify reported bugs against live application behavior. BookVerse AI turns any book into summaries, timelines, mind maps and a grounded tutor — with zero API keys required.",
+    a: "Five AI systems where the model is load-bearing, not decorative: Shiro, Sarthi, Nythera, HallogenAI and BookVerse AI. Shiro is a 100% offline Windows 11 voice companion running faster-whisper and Qwen 3.5 0.8B with JSON-schema constraint validation and clipboard-free Win32 caret typing. Sarthi is an AI relationship-manager copilot for banking — RAG and document intelligence — followed by a written audit of its own P0 holes. Nythera is an autonomous penetration-testing platform that validates every finding before it reports it. HallogenAI uses eight specialized agents to re-verify reported bugs against live application behavior. BookVerse AI turns any book into summaries, timelines, mind maps and a grounded tutor — with zero API keys required.",
   },
   {
     id: "what-is-sarthi",
@@ -84,7 +84,7 @@ export const FAQS: Faq[] = [
     id: "why-the-range",
     group: "Work",
     q: "Why is the portfolio called THE RANGE?",
-    a: "THE RANGE is named for its spread: eleven repositories across eleven domains, built on one discipline. The domains are commerce & brand, mobile & web products, editorial, security, applied AI, 3D, product, simulation, enterprise platform, QA verification and motion. It's a scroll-driven stack of running work, each project with its real stack and source link, instead of a grid of screenshots.",
+    a: "THE RANGE is named for its spread: thirteen repositories across thirteen domains, built on one discipline. The domains are voice AI desktop, WebGL digital exhibition, commerce & brand, mobile & web products, editorial, security, applied AI, 3D, product, simulation, enterprise platform, QA verification and motion. It's a scroll-driven stack of running work, each project with its real stack and source link, instead of a grid of screenshots.",
   },
   {
     id: "open-to-roles",
@@ -97,7 +97,7 @@ export const FAQS: Faq[] = [
     id: "years-of-experience",
     group: "Hiring",
     q: "How much experience does Shreyansh have?",
-    a: "Nearly four years of production software development, as a full-stack developer at RamanByte since January 2023 — ASP.NET Core, SQL Server, Angular and Flutter shipped to paying institutions — plus eleven independent projects across client commerce, mobile, AI, security, 3D and simulation.",
+    a: "Nearly four years of production software development, as a full-stack developer at RamanByte since January 2023 — ASP.NET Core, SQL Server, Angular and Flutter shipped to paying institutions — plus thirteen independent projects across offline voice AI, WebGL exhibitions, client commerce, mobile, AI, security, 3D and simulation.",
   },
   {
     id: "good-fit",

@@ -33,6 +33,28 @@ export type ProductGallery = {
   items: ProductScreen[];
 };
 
+export type CaseMetric = {
+  value: string;
+  label: string;
+};
+
+export type CaseArchCard = {
+  no: string;
+  color: string;
+  title: string;
+  body: string;
+  thesis: string;
+};
+
+export type CaseHonestStatus = {
+  todayLabel: string;
+  today: string[];
+  limits: string[];
+  roadmapLabel: string;
+  roadmap: { title: string; body: string }[];
+  rule: string;
+};
+
 export type CaseStudy = {
   slug: string;
   /** <title> — ~50–65 chars, primary phrase first */
@@ -40,6 +62,29 @@ export type CaseStudy = {
   description: string;
   /** visible H1 */
   h1: string;
+  /** optional editorial split: bold sans lead + italic accent serif punchline */
+  editorialTitle?: { lead: string; accent: string };
+  /** optional hero capability pills */
+  heroPills?: string[];
+  /** optional full-bleed KPI strip beneath the hero */
+  metrics?: { tagline?: string; items: CaseMetric[] };
+  /** optional bespoke interactive showcase module */
+  showcase?: "shiro" | "beyondimagination";
+  /** optional 2x2 Under the Hood architecture cards */
+  underTheHood?: {
+    kicker: string;
+    headingLead: string;
+    headingAccent: string;
+    cards: CaseArchCard[];
+    chips?: string[];
+  };
+  /** optional Honest Status split (Today + Limits vs. Dashed Roadmap) */
+  honestStatus?: {
+    kicker: string;
+    headingLead: string;
+    headingAccent: string;
+    data: CaseHonestStatus;
+  };
   /** the question this page answers best (for H2s, FAQ, llms.txt) */
   question: string;
   /** 1–2 sentence direct answer, shown first */
@@ -63,6 +108,482 @@ export type CaseStudy = {
 const U = "2026-10-08";
 
 export const CASE_STUDIES: CaseStudy[] = [
+  {
+    slug: "shiro-local-voice-companion",
+    title: "Shiro — Offline Windows 11 Voice Companion & Prompt Structurer",
+    description:
+      "Shiro by Shreyansh Kumar Singh: a 100% offline Windows 11 floating voice companion running faster-whisper base.en and Qwen 3.5 0.8B with direct Win32 caret insertion.",
+    h1: "Shiro: speak anywhere, typed straight at the caret — 100% offline",
+    editorialTitle: {
+      lead: "Speak anywhere.",
+      accent: "Shiro types at the caret.",
+    },
+    heroPills: [
+      "100% Offline CPU",
+      "F8 Clean · F9 Prompt",
+      "0 Clipboard Overwrites",
+      "6 Procedural Moods",
+      "Windows 11 .exe Installer",
+    ],
+    metrics: {
+      tagline: "LOCAL BY DEFAULT · NO CLOUD KEYS, NO TELEMETRY, NO CLIPBOARD COLLISIONS",
+      items: [
+        { value: "100%", label: "Offline local CPU inference" },
+        { value: "0", label: "Cloud calls or API keys" },
+        { value: "0.8B", label: "Qwen 3.5 JSON rewriter" },
+        { value: "60s", label: "Bounded RAM audio clip" },
+        { value: "0", label: "Clipboard touches on type" },
+        { value: "6", label: "Procedural sprite moods" },
+      ],
+    },
+    showcase: "shiro",
+    underTheHood: {
+      kicker: "UNDER THE HOOD",
+      headingLead: "Local weights,",
+      headingAccent: "zero clipboard damage.",
+      cards: [
+        {
+          no: "01",
+          color: "#8FE9CE",
+          title: "One key owns one bounded utterance",
+          body: "The sound callback copies 16 kHz mono float32 frames into RAM under a short lock (capped at 60 seconds, ~3.7 MiB). A single consumer serializes ASR, optional rewriting, and typing so repeated key-downs can never interleave text.",
+          thesis: "Overlapping presses never scramble a sentence.",
+        },
+        {
+          no: "02",
+          color: "#C8BBFF",
+          title: "Clean stays raw; Prompt validates its JSON schema",
+          body: "F8 types Whisper base.en's transcript verbatim — no LLM runs at all. F9 requests a strict { task, requirements } JSON schema from Qwen 3.5 0.8B, then runs faithful() and clauses() in prompting.py to preserve negations, budgets, dates, and constraints.",
+          thesis: "A small model never silently drops your constraints or invents code.",
+        },
+        {
+          no: "03",
+          color: "#FFCC78",
+          title: "Direct Win32 caret insertion, zero clipboard hacks",
+          body: "Before typing, direct_input.py verifies the foreground window and focused control handle still match the press target. Standard Edit/RichEdit fields receive EM_REPLACESEL (creating a native Undo step); modern apps receive chunked UTF-16 SendInput with U+2028 line separators so newlines never hit Enter prematurely.",
+          thesis: "Your clipboard survives every dictation untouched.",
+        },
+        {
+          no: "04",
+          color: "#FFB5AF",
+          title: "Private offline llama.cpp behind a per-launch token",
+          body: "Packaged with Inno Setup 6 (ShiroSetup.exe) bundling Python, Whisper base.en, llama.cpp, and Qwen 3.5 0.8B. bundled_engine.py binds llama-server.exe to 127.0.0.1 on an ephemeral port with a 32-byte random Bearer token, --no-webui, and atexit teardown.",
+          thesis: "Unplug the Wi-Fi and Shiro still runs cleanly in user space.",
+        },
+      ],
+      chips: [
+        "faster-whisper base.en · CPU int8",
+        "Qwen 3.5 0.8B · temp 0.1 · max 512 tokens",
+        "WS_EX_NOACTIVATE (0x08000000)",
+        "Local\\TalkBotDictation Win32 mutex",
+        "auto_enter = false by default",
+        "Inno Setup 6 · ShiroSetup.exe",
+      ],
+    },
+    honestStatus: {
+      kicker: "HONEST STATUS",
+      headingLead: "A focused desktop companion.",
+      headingAccent: "Honest about its edges.",
+      data: {
+        todayLabel: "Local dictation & prompt structuring, shipped",
+        today: [
+          "Windows 11 x64 offline installer (ShiroSetup.exe) with bundled Python, Whisper base.en, llama.cpp and Qwen 3.5 0.8B.",
+          "Floating WS_EX_NOACTIVATE companion with cursor gaze tracking, live mic EQ bars, late-night dozing and 110×119 mini-pill mode.",
+          "Dual modes: F8 / Ctrl+Alt+J direct English transcription and F9 / Ctrl+Alt+K schema-validated prompt structuring with manual Copy last recovery.",
+          "Unit-tested parser, direct Win32 input module and SAPI synthetic-voice smoke harness (smoke.py --full).",
+        ],
+        limits: [
+          "English-only right now (Whisper base.en); busy key presses are intentionally ignored until the active utterance finishes.",
+          "Browser tabs and Electron textboxes can share one Win32 control handle, so moving the caret inside the same field cannot be detected.",
+          "A fluent small-model rewrite can still slip past lexical guards — names, negations, dates and numbers remain worth a quick glance.",
+        ],
+        roadmapLabel: "Higher-confidence desktop workflows",
+        roadmap: [
+          {
+            title: "Instant cancel hotkey",
+            body: "Abort an in-flight recording or slow local rewrite immediately without waiting for timeout.",
+          },
+          {
+            title: "Pre-insert review card",
+            body: "Optional floating confirmation preview before typing high-impact prompts into shells or chats.",
+          },
+          {
+            title: "20-clip local benchmark",
+            body: "Repeatable latency, RAM pressure and meaning-retention suite comparing base.en vs. small.en.",
+          },
+          {
+            title: "Optional GPU speech path",
+            body: "Validated CUDA compute-type matrix for machines with more than 4 GiB VRAM.",
+          },
+        ],
+        rule: "Hard rule from PLAN.md: auto_enter stays disabled by default, and the LLM never gets to decide whether Enter is pressed.",
+      },
+    },
+    question:
+      "How do you build a local Windows voice companion that types straight at the caret without cloud APIs or clobbering your clipboard?",
+    tldr:
+      "Shiro is a floating Windows 11 voice companion that runs faster-whisper (base.en, CPU int8) and Qwen 3.5 0.8B entirely offline. Hold F8 for verbatim English dictation or F9 to turn messy speech into a structured Task + Requirements prompt — validated against a JSON schema and lexical constraint guard, then inserted straight at the caret via Win32 EM_REPLACESEL / UTF-16 SendInput without ever touching the clipboard.",
+    problem: [
+      "Most voice-dictation utilities either stream every microphone clip to a paid cloud endpoint or paste transcribed text by overwriting your Windows clipboard — wiping out whatever snippet, URL, or error log you were just about to paste. Worse, speaking a multi-part coding or planning prompt straight into an editor produces rambling prose, while handing it blindly to a small local LLM risks silently dropping numbers, budgets, or negations.",
+      "Shiro was engineered on a realistic 4 GiB VRAM / 7.35 GiB usable RAM laptop to solve all three constraints at once: run 100% locally on CPU without starving other apps, keep the clipboard untouched, and give the desktop a friendly, non-focus-stealing companion that makes recording and fallback states unmistakable.",
+    ],
+    built: [
+      {
+        title: "Procedural night-sky companion (shiro.py & companion.py)",
+        body: "Draws Shiro's starfield, iridescent starlight ribbon, orbital ring, blinking gaze-tracked eyes, live 5-bar mic equalizer and 6 moods (ready, listen, work, joy, sleepy, worried) at 2× resolution (632×354) in Pillow + NumPy before LANCZOS downsampling. Sets WS_EX_NOACTIVATE so mouse clicks on Clean/Prompt never steal focus from your editor.",
+      },
+      {
+        title: "Constraint-preserving prompt structurer (prompting.py)",
+        body: "Clean mode (F8 / Ctrl+Alt+J) skips the LLM completely and types Whisper's raw output. Prompt mode (F9 / Ctrl+Alt+K) calls Qwen 3.5 0.8B with a strict JSON schema ({ task, requirements }), then runs clauses() and faithful() checks so spoken constraints, negations, and numbers survive even when a 0.8B model tries to embellish or emit code.",
+      },
+      {
+        title: "Clipboard-free Win32 caret insertion (direct_input.py)",
+        body: "Verifies modifier keys are released and that foreground HWND + focused control match the recording start. Uses EM_REPLACESEL on native Edit/RichEdit controls (preserving Undo) and chunked UTF-16 SendInput with U+2028 Unicode line separators elsewhere so chat apps don't prematurely send.",
+      },
+      {
+        title: "Offline installer & private localhost engine (bundled_engine.py & Shiro.iss)",
+        body: "Inno Setup 6 packages Python, faster-whisper base.en, llama.cpp, and Qwen 3.5 0.8B into ShiroSetup.exe. Installed copies launch a private llama-server.exe on 127.0.0.1 with an ephemeral port and 32-byte random Bearer token, while source checkouts talk directly to local Ollama on port 11434.",
+      },
+    ],
+    decision: {
+      title: "Keep speech on CPU int8 and treat the local LLM as an untrusted editor",
+      body: [
+        "Benchmarking on a GTX 1650 (4 GiB VRAM) and 7.35 GiB usable RAM showed that competing GPU residency between Whisper and an LLM causes paging and cold-start stalls. Running faster-whisper base.en on CPU int8 leaves GPU/memory headroom open and keeps the bundled offline installer free of fragile CUDA driver dependencies.",
+        "Equally decisive was distrusting the 0.8B rewriter: Clean mode never calls the model at all, auto_enter is off by default and governed only by the original speech, and Prompt mode verifies every JSON rewrite against a lexical faithfulness check — falling back cleanly to basic clause formatting whenever the model hallucinates, truncates, or drops a constraint.",
+      ],
+    },
+    result: [
+      "A self-contained Windows 11 desktop companion shipped both as an open-source Python checkout (with unit tests and a Windows SAPI smoke suite) and a single offline Inno Setup installer (ShiroSetup.exe).",
+      "Demonstrates pragmatic local-AI systems engineering: hardware-honest sizing, Win32 systems programming, procedural 2D graphics, and deterministic guardrails wrapped around a 0.8B language model.",
+    ],
+    facts: [
+      ["Platform", "Windows 11 x64 · Floating companion + offline ShiroSetup.exe installer"],
+      ["Speech & LLM", "faster-whisper base.en (CPU int8) · Qwen 3.5 0.8B via private llama.cpp or local Ollama"],
+      ["Shortcuts & modes", "F8 / Ctrl+Alt+J (Clean verbatim) · F9 / Ctrl+Alt+K (Prompt schema) · Ctrl+Alt+F12 exit"],
+      ["Caret insertion", "Win32 EM_REPLACESEL & chunked UTF-16 SendInput (clipboard never overwritten)"],
+      ["Companion UI", "2× procedural Pillow + NumPy night sky · 6 moods · gaze tracking · 110×119 mini mode"],
+      ["Stack", "Python 3.14 · faster-whisper · llama.cpp · Ollama · pywin32 / ctypes · Pillow · NumPy · Inno Setup 6"],
+    ],
+    links: [
+      { label: "Source on GitHub", href: "https://github.com/Shreyanskumarsingh20/ShiroMyTrancriptionBotot" },
+    ],
+    status: "Shipped for Windows 11 x64 (source checkout + offline Inno Setup installer). Open source on GitHub.",
+    keywords: [
+      "Shiro voice companion",
+      "offline Windows dictation",
+      "faster-whisper Qwen 3.5",
+      "Win32 SendInput EM_REPLACESEL",
+      "local LLM desktop assistant",
+      "Shreyansh Kumar Singh Shiro",
+    ],
+    updated: "2026-12-18",
+  },
+  {
+    slug: "beyond-imagination-photography-exhibition",
+    title: "Beyond Imagination (Beyond the Frame) — Digital Photography Exhibition",
+    description:
+      "Beyond Imagination (Beyond the Frame) by Shreyansh Kumar Singh: a museum-grade Next.js 15 & Three.js photography exhibition across seven optical worlds with Darkroom Lab, Print Room and EXIF-verified Studio CMS.",
+    h1: "Beyond Imagination: seven optical worlds in one living photography exhibition",
+    editorialTitle: {
+      lead: "Some moments are seen.",
+      accent: "Others are felt.",
+    },
+    heroPills: [
+      "7 Photography Worlds",
+      "Three.js GLSL Grain",
+      "Spatial Light Table",
+      "8× Darkroom Loupe",
+      "Genuine EXIF + Sharp CMS",
+    ],
+    metrics: {
+      tagline: "MUSEUM-GRADE DIGITAL EXHIBITION · BESPOKE MOTION PER DISCIPLINE · ZERO FABRICATED EXIF",
+      items: [
+        { value: "7", label: "Optical photography worlds" },
+        { value: "GLSL", label: "Three.js silver-halide veil" },
+        { value: "8×", label: "Darkroom optical loupe" },
+        { value: "RGB", label: "Live pixel histogram" },
+        { value: "3", label: "Archival print scales" },
+        { value: "0", label: "Fabricated EXIF fields" },
+      ],
+    },
+    showcase: "beyondimagination",
+    howItWorks: [
+      {
+        step: "01",
+        title: "Enter through First Exposure into a room lit by the active photograph",
+        summary:
+          "A skippable, session-remembered optical light-slit reveals full-bleed exhibition plates while a custom Three.js GLSL veil and dynamic CSS ambient wall wash shift to match each frame's extracted palette.",
+        detail:
+          "Paired with Lenis smooth scrolling, GSAP ScrollTrigger depth choreography, an optional Web Audio room-tone drone tuned per world (off by default), and full prefers-reduced-motion support.",
+        badge: "Three.js GLSL · Dynamic --ambient-rgb · Lenis + GSAP",
+        screen: {
+          img: "/shots/beyondimagination/hero.jpg",
+          alt: "Beyond Imagination (Beyond the Frame) full-bleed exhibition hero featuring After the Last Rain street plate, Cormorant Garamond title and live plate selector",
+          label: "beyond the frame — living exposure entrance",
+          w: 1280,
+          h: 800,
+        },
+      },
+      {
+        step: "02",
+        title: "Explore seven photography worlds with bespoke spatial grammars",
+        summary:
+          "Street, Landscape, Portrait, Wildlife, Architecture, Visual Storytelling, and Experimental each ship their own easing curve, clip-path reveal, film grain density, and hanging geometry.",
+        detail:
+          "Street renders a horizontal 35mm contact-sheet strip with sprocket rails; Portrait transitions into a sunlit warm cotton-rag paper chamber (#F1EBE0); Architecture wipes orthogonally along hairline Swiss grids.",
+        badge: "7 Worlds · 7 GSAP Curves · 35mm Contact Sheet",
+        screen: {
+          img: "/shots/beyondimagination/worlds-street.jpg",
+          alt: "Beyond the Frame Street Photography world showing horizontal 35mm contact strip frames 1A and 2A with sprocket perforations and world switcher",
+          label: "worlds/street — 35mm contact-sheet strip",
+          w: 1280,
+          h: 800,
+        },
+      },
+      {
+        step: "03",
+        title: "Inspect craft in the Infinite Gallery, Spatial Light Table & Darkroom Lab",
+        summary:
+          "Switch seamlessly across Immersive Mode, a momentum-driven Spatial Light Table with radar minimap, Archive Index, Hours of Light (Before Dawn → After Midnight), and an interactive optical split comparator.",
+        detail:
+          "Opening any plate triggers a FLIP shared-element Lightbox equipped with an 8× physical darkroom loupe, live pixel Luminance & RGB exposure histogram, Viewfinder Command Palette (/ or Ctrl+K), and Curator Shortlist Folio.",
+        badge: "Spatial Light Table · Optical Split · 8× Loupe + RGB",
+        screen: {
+          img: "/shots/beyondimagination/worlds-experimental.jpg",
+          alt: "Beyond the Frame Experimental Photography world showing interactive Caustic Vessel split comparator between warm optical plate and silver-gelatin study",
+          label: "worlds/experimental — interactive optical split",
+          w: 1280,
+          h: 800,
+        },
+      },
+      {
+        step: "04",
+        title: "Preview physical scale on a sunlit wall in the Archival Print Room",
+        summary:
+          "Compare 16×20\" Study, 24×36\" Gallery, and 40×60\" Monumental editions against a 148cm eye-line and 160cm gallery bench with museum framing options.",
+        detail:
+          "Supports Matte Obsidian Oak, Raw Smoked Walnut, and Unframed Cotton Rag selections that carry straight into the inquiry flow at /contact.",
+        badge: "16×20 · 24×36 · 40×60 · Daylight Cotton-Rag Wall",
+        screen: {
+          img: "/shots/beyondimagination/prints.jpg",
+          alt: "Beyond the Frame Archival Print Room comparing 24x36 inch Gallery Edition in Matte Obsidian Oak above a 160cm bench scale reference",
+          label: "prints — archival gallery wall scale preview",
+          w: 1280,
+          h: 800,
+        },
+      },
+      {
+        step: "05",
+        title: "Curate real photography via the EXIF-verified Studio CMS",
+        summary:
+          "A passphrase-protected curator workspace handles drag-and-drop batch uploads, extracts genuine EXIF via exifr and dominant palette via sharp, and backs up the catalog as portable JSON.",
+        detail:
+          "Includes an interactive focal-point picker, block-based Visual Journal composer, inquiry inbox, and a Demo Plates visibility switch so demonstration plates can be retired cleanly once original work is uploaded.",
+        badge: "exifr + sharp · Focal-Point Picker · JSON Backup",
+        screen: {
+          img: "/shots/beyondimagination/studio.jpg",
+          alt: "Beyond the Frame private curator Studio CMS authentication gate requiring STUDIO_ADMIN_PASSWORD passphrase",
+          label: "studio — passphrase-protected curator CMS",
+          w: 1280,
+          h: 800,
+        },
+      },
+    ],
+    gallery: {
+      label: "Live Exhibition & Instrument Views",
+      count: "6 views · captured off the running Next.js 15 app",
+      caption:
+        "Every frame below was captured directly from the running Beyond Imagination (Beyond the Frame) production build — click any browser frame to inspect full size.",
+      items: [
+        {
+          img: "/shots/beyondimagination/hero.jpg",
+          alt: "Living Exposure homepage with full-bleed rain-lit street plate and active exposure strip",
+          title: "Living Exposure Entrance",
+          cap: "Full-bleed opening exhibition room with live plate switching, GLSL grain veil and dynamic ambient wall light.",
+          w: 1280,
+          h: 800,
+        },
+        {
+          img: "/shots/beyondimagination/gallery.jpg",
+          alt: "The Infinite Gallery showing Immersive, Light Table, Archive Index and Field Atlas views plus World, Feeling and Hours of Light filters",
+          title: "The Infinite Gallery",
+          cap: "Filter 14 exhibition plates by World, Feeling (Stillness → Instinct) or Hours of Light (04:30 Before Dawn → After Midnight).",
+          w: 1280,
+          h: 800,
+        },
+        {
+          img: "/shots/beyondimagination/worlds-street.jpg",
+          alt: "Street Photography 35mm contact sheet world with BTF 400 frame headers and sprocket rails",
+          title: "World 01 · Street Contact Sheet",
+          cap: "Horizontal 35mm contact strip with sprocket holes, BTF 400 frame counters and rapid contact-cut reveals.",
+          w: 1280,
+          h: 800,
+        },
+        {
+          img: "/shots/beyondimagination/worlds-experimental.jpg",
+          alt: "Experimental Photography Caustic Vessel optical split-grade silver-gelatin comparator",
+          title: "World 07 · Optical Split Comparator",
+          cap: "Draggable hairline comparing a warm optical plate against its split-grade silver-gelatin interpretation.",
+          w: 1280,
+          h: 800,
+        },
+        {
+          img: "/shots/beyondimagination/prints.jpg",
+          alt: "Archival Print Room sunlit cotton-rag wall with framed 24x36 print and 160cm bench scale reference",
+          title: "Archival Print Room",
+          cap: "Daylight gallery-wall simulator with real 148cm eye-line reference, three edition scales and museum frames.",
+          w: 1280,
+          h: 800,
+        },
+        {
+          img: "/shots/beyondimagination/studio.jpg",
+          alt: "Private Studio CMS passphrase lock screen for curator uploads and EXIF ingestion",
+          title: "Authenticated Studio CMS",
+          cap: "Curator login protecting batch uploads, automatic exifr/sharp extraction, Visual Journal authoring and JSON backups.",
+          w: 1280,
+          h: 800,
+        },
+      ],
+    },
+    underTheHood: {
+      kicker: "UNDER THE HOOD",
+      headingLead: "Light, grain, and",
+      headingAccent: "honest EXIF.",
+      cards: [
+        {
+          no: "01",
+          color: "#C89B6A",
+          title: "Per-world motion & ambient room physics",
+          body: "src/lib/worlds.ts encodes seven distinct motion signatures — from Street's 0.65s power3.out contact-cut and 0.095 grain density to Landscape's 1.25s horizon-dissolve and Portrait's warm daylight cotton-rag chamber.",
+          thesis: "Every photographic discipline moves at the tempo of its subject.",
+        },
+        {
+          no: "02",
+          color: "#8FA7BC",
+          title: "Real pixel statistics drive the gallery walls",
+          body: "On upload, sharp resizes each photograph to 48×48, computes mean RGB luminance and warmth, and lifts dark frames into a refined --ambient-rgb room-light wash so walls react organically to every plate.",
+          thesis: "Ambient lighting is measured from the image, never hard-coded guesswork.",
+        },
+        {
+          no: "03",
+          color: "#92A78D",
+          title: "Zero fabricated camera metadata",
+          body: "exifr extracts genuine Make/Model, lens, focal length, aperture, shutter speed, ISO, capture date and GPS coordinates for the Field Atlas. Demonstration plates stay explicitly flagged isPlaceholder: true with no invented EXIF.",
+          thesis: "Missing EXIF stays blank rather than pretending a demo shot came from a Leica.",
+        },
+        {
+          no: "04",
+          color: "#AAA4BE",
+          title: "Opt-in generative Web Audio room tone",
+          body: "soundscape.ts synthesizes a quiet three-oscillator harmonic room tone (e.g. D2·A2·E3 for Street, A1·E2·E3 for Landscape) plus bandpass-filtered darkroom air noise, smoothly retuning as you change worlds — strictly off until clicked.",
+          thesis: "Atmosphere is invited, never auto-played.",
+        },
+      ],
+      chips: [
+        "Next.js 15.3 · React 19 · Tailwind v4",
+        "Three.js 0.175 GLSL shader",
+        "GSAP 3.12 + Lenis smooth scroll",
+        "sharp 0.34 + exifr 7.1",
+        "Web Audio API room tone (off by default)",
+        "prefers-reduced-motion compliant",
+      ],
+    },
+    honestStatus: {
+      kicker: "HONEST STATUS",
+      headingLead: "Museum architecture ready.",
+      headingAccent: "Plates ready to swap.",
+      data: {
+        todayLabel: "Full exhibition, instruments & Studio CMS running",
+        today: [
+          "All 7 photographic worlds (/worlds/[slug]), Anatomy of a Single Exposure monograph, and Infinite Gallery (Immersive, Spatial Light Table, Archive Index, Field Atlas).",
+          "Optical inspection suite: FLIP Lightbox, 8× darkroom loupe, live RGB/Luminance histogram, / command palette, Shortlist Folio and Archival Print Room.",
+          "Passphrase-protected /studio CMS with batch upload, automatic exifr + sharp palette extraction, focal-point picker and JSON archive backup.",
+        ],
+        limits: [
+          "Initial 14 plates in public/plates/ are explicitly marked Demonstration Plates (isPlaceholder: true) until original field photography is uploaded.",
+          "Catalog and inquiry records currently persist to local JSON files under data/ — suitable for single-node hosting, not serverless ephemeral filesystems without an external store.",
+        ],
+        roadmapLabel: "Live original archive & print fulfillment",
+        roadmap: [
+          {
+            title: "Original EXIF-verified catalog",
+            body: "Upload original photographs through /studio and flip Demo Plates: Hidden to showcase personal work exclusively.",
+          },
+          {
+            title: "Cloud object storage adapter",
+            body: "Swap local public/uploads/ and data/ JSON persistence for S3/R2 + Postgres for zero-state Vercel deploys.",
+          },
+          {
+            title: "GPS Field Atlas pins",
+            body: "Populate the live Field Atlas automatically from real latitude/longitude EXIF coordinates on uploaded plates.",
+          },
+          {
+            title: "Signed edition checkout",
+            body: "Connect Print Room scale & framing selections directly to print-house fulfillment and edition numbering.",
+          },
+        ],
+        rule: "Core provenance guarantee: every demonstration plate is transparently marked, and no camera model, lens, or GPS tag is ever fabricated.",
+      },
+    },
+    question:
+      "How do you turn a photography portfolio into a museum-grade digital exhibition with real optical instruments and honest EXIF provenance?",
+    tldr:
+      "Beyond Imagination ('Beyond the Frame') is a living digital photography exhibition built in Next.js 15, React 19, Three.js, GSAP, Lenis, sharp and exifr. It pairs seven discipline-specific photography worlds — each with custom motion curves, GLSL silver-halide grain, and dynamic wall lighting extracted from the photograph itself — with a Spatial Light Table, 8× darkroom loupe, live RGB histogram, Archival Print Room, and an authenticated Studio CMS.",
+    problem: [
+      "Ordinary photography portfolios flatten every discipline — gritty night street frames, quiet mountain panoramas, intimate portraits, architectural geometry — into the exact same square masonry grid with white borders and generic fade-ins. Viewers skim twenty images in ten seconds and feel nothing.",
+      "Beyond Imagination set out to treat digital exhibition design like architectural museum curation: give every photographic world its own spatial rhythm, wall lighting and motion grammar, build genuine optical inspection tools (loupe, histogram, darkroom split comparator, wall-scale print preview), and ship a real curator CMS that extracts authentic EXIF and color palettes without ever faking metadata.",
+    ],
+    built: [
+      {
+        title: "Living Exposure Atmosphere & Seven Optical Worlds",
+        body: "Paired a Three.js GLSL optical veil & silver-halide grain shader with dynamic --ambient-rgb room-light walls, Lenis smooth scrolling, and GSAP ScrollTrigger choreography across seven dedicated worlds (/worlds/[slug]) — including Street's 35mm contact-sheet strip, Portrait's warm daylight cotton-rag chamber, and Experimental's optical split comparator.",
+      },
+      {
+        title: "The Infinite Gallery & Spatial Light Table (/gallery)",
+        body: "Built four viewing modes over the same exhibition catalog — Immersive Mode, momentum-driven Spatial Light Table (with wheel/pinch zoom, constellation morphs and optical radar minimap), fast Archive Index, and EXIF GPS Field Atlas — filterable by World, six emotional collections, and five Hours of Light.",
+      },
+      {
+        title: "Optical Inspection Suite & Archival Print Room (/prints)",
+        body: "Engineered a FLIP shared-element full-screen Lightbox with an 8× darkroom optical loupe, live canvas Luminance & RGB exposure histogram, Viewfinder Command Palette (/ or Ctrl+K), Curator Shortlist Folio, opt-in Web Audio harmonic room tone, and a sunlit Print Room previewing 16×20\", 24×36\" and 40×60\" framed editions against a 160cm bench.",
+      },
+      {
+        title: "Authenticated Studio CMS with genuine exifr + sharp ingestion (/studio)",
+        body: "Shipped a passphrase-protected curator workspace supporting drag-and-drop batch uploads, automatic EXIF parsing (strictly zero fabrication), 48×48 sharp mean-RGB palette extraction, an interactive subject focal-point picker, block-based Visual Journal composer, inquiry inbox, and one-click JSON archive backup.",
+      },
+    ],
+    decision: {
+      title: "Enforce strict provenance on demo plates and build per-world motion as data",
+      body: [
+        "Most showcase galleries hard-code fake Leica EXIF captions under stock photos to look impressive. Beyond Imagination enforces the opposite rule in src/lib/media.ts: exifr reads only real embedded camera tags, leaves missing values undefined, and flags all initial demonstration plates with isPlaceholder: true plus a one-click Demo Plates toggle in /studio.",
+        "To keep seven radically different photography worlds maintainable without duplicating layouts, every world's spatial grammar, GSAP easing curve, CSS clip-path reveal, grain density, ambient RGB wall tint, and Web Audio harmonic chord lives declaratively in src/lib/worlds.ts and src/lib/soundscape.ts.",
+      ],
+    },
+    result: [
+      "A complete, museum-grade web exhibition and curator platform running cleanly on Next.js 15 + React 19 + Three.js, combining visual craft (GLSL grain, daylight cotton-rag polarity, 35mm contact sheets) with real image-processing engineering (sharp palette extraction, exifr parsing, Web Audio synthesis).",
+      "Sits near the top of THE RANGE as Shreyansh's strongest showcase of spatial interaction design, optical tooling, and honest full-stack CMS architecture.",
+    ],
+    facts: [
+      ["Exhibition worlds", "7 disciplines — Street, Landscape, Portrait, Wildlife, Architecture, Visual Storytelling, Experimental"],
+      ["Viewing modes", "Immersive · Spatial Light Table (radar minimap) · Archive Index · Hours of Light · EXIF Field Atlas"],
+      ["Optical instruments", "FLIP Lightbox · 8× darkroom loupe · live RGB/Luminance histogram · split comparator · / palette"],
+      ["Print & sound", "Archival Print Room (16×20\", 24×36\", 40×60\") · opt-in Web Audio per-world harmonic room tone"],
+      ["Curator CMS", "Passphrase-protected /studio · batch upload · exifr + sharp extraction · focal-point picker · JSON backup"],
+      ["Stack", "Next.js 15 · React 19 · TypeScript · Tailwind v4 · Three.js (GLSL) · GSAP · Lenis · sharp · exifr"],
+    ],
+    links: [
+      { label: "Source on GitHub", href: "https://github.com/Shreyanskumarsingh20/BeyondTheFrame" },
+    ],
+    status: "Full Next.js 15 exhibition and Studio CMS running locally; demonstration plates flagged for replacement via /studio. Open source on GitHub.",
+    keywords: [
+      "Beyond Imagination",
+      "Beyond the Frame photography exhibition",
+      "Three.js GLSL film grain",
+      "Spatial Light Table gallery",
+      "Next.js 15 exifr sharp CMS",
+      "Shreyansh Kumar Singh Beyond Imagination",
+    ],
+    updated: "2026-12-18",
+  },
   {
     slug: "floracare-botanical-storefront",
     title: "FloraCare — Editorial Botanical Portfolio & WhatsApp Storefront",

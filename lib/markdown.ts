@@ -45,7 +45,7 @@ function home(): Doc {
   return {
     title: `${PERSON.name} — AI & Full-Stack Engineer, Pune`,
     description: SUMMARY,
-    updated: "2026-12-16",
+    updated: "2026-12-18",
     body: [
       `# ${PERSON.name} — ${PERSON.jobTitle}`,
       "",
@@ -54,11 +54,11 @@ function home(): Doc {
       "## Start here",
       "",
       `- [About](${abs("/about")}) — profile, key facts, timeline`,
-      `- [Projects](${abs("/projects")}) — eleven case studies`,
+      `- [Projects](${abs("/projects")}) — thirteen case studies`,
       `- [Experience](${abs("/experience")}) — RamanByte since January 2023 & independent client delivery`,
       `- [Skills](${abs("/skills")}) · [FAQ](${abs("/faq")}) · [Contact](${abs("/contact")})`,
       "",
-      "## Projects (THE RANGE) — eleven case studies",
+      "## Projects (THE RANGE) — thirteen case studies",
       "",
       ...PROJECTS.map((p) => `- [${caseStudyBySlug(p.slug)?.h1 ?? p.name}](${abs(projectHref(p.slug))}) — ${p.line}`),
       "",
@@ -133,7 +133,7 @@ function skills(): Doc {
   return {
     title: `Skills — ${PERSON.name}, ${PERSON.jobTitle}`,
     description: "Every skill, linked to where it was used.",
-    updated: "2026-12-16",
+    updated: "2026-12-18",
     body: [
       `# Skills of ${PERSON.name} — ${PERSON.jobTitle}`,
       "",
@@ -156,7 +156,7 @@ function faq(): Doc {
   return {
     title: `FAQ — ${PERSON.name}, ${PERSON.jobTitle}`,
     description: "Direct answers about his background, work and availability.",
-    updated: "2026-12-16",
+    updated: "2026-12-18",
     body: [
       `# Frequently asked questions about ${PERSON.name}`,
       "",
@@ -220,8 +220,8 @@ function privacy(): Doc {
 function projects(): Doc {
   return {
     title: `Projects — ${PERSON.name}`,
-    description: "Eleven projects, each with a case study.",
-    updated: "2026-12-16",
+    description: "Thirteen projects, each with a case study.",
+    updated: "2026-12-18",
     body: [
       `# Projects by ${PERSON.name} — AI & full-stack case studies`,
       "",
@@ -255,6 +255,38 @@ function project(slug: string): Doc | null {
             "## How it works",
             "",
             ...c.howItWorks.flatMap((s) => [`### ${s.step}. ${s.title}`, "", s.summary, "", s.detail, ""]),
+          ]
+        : []),
+      ...(c.underTheHood
+        ? [
+            `## ${c.underTheHood.headingLead} ${c.underTheHood.headingAccent}`,
+            "",
+            ...c.underTheHood.cards.flatMap((card) => [
+              `### ${card.no}. ${card.title}`,
+              "",
+              card.body,
+              "",
+              `> ${card.thesis}`,
+              "",
+            ]),
+          ]
+        : []),
+      ...(c.honestStatus
+        ? [
+            `## ${c.honestStatus.headingLead} ${c.honestStatus.headingAccent}`,
+            "",
+            "What holds up today:",
+            "",
+            ...c.honestStatus.data.today.map((t) => `- ${t}`),
+            "",
+            "Honest limits:",
+            "",
+            ...c.honestStatus.data.limits.map((l) => `- ${l}`),
+            "",
+            "On the roadmap:",
+            "",
+            ...c.honestStatus.data.roadmap.map((r) => `- **${r.title}:** ${r.body}`),
+            "",
           ]
         : []),
       "## The problem it solves",
@@ -318,7 +350,7 @@ function resume(): Doc {
   return {
     title: `Résumé — ${PERSON.name}`,
     description: SUMMARY,
-    updated: "2026-12-16",
+    updated: "2026-12-18",
     body: [
       `# ${PERSON.name} — Résumé`,
       "",
@@ -351,7 +383,7 @@ function developers(): Doc {
   return {
     title: `Developer API — ${PERSON.name}, ${PERSON.jobTitle}`,
     description: "Read-only JSON API, OpenAPI 3.1 spec and MCP server for the portfolio. No key needed.",
-    updated: "2026-12-16",
+    updated: "2026-12-18",
     body: [
       `# Developer API for ${PERSON.name}'s portfolio`,
       "",

@@ -28,7 +28,7 @@ export const FOOTER_NAV: { heading: string; links: NavLink[] }[] = [
   {
     heading: "Work",
     links: [
-      { label: "Projects — eleven case studies", href: "/projects" },
+      { label: "Projects — thirteen case studies", href: "/projects" },
       { label: "Notes — technical articles", href: "/notes" },
       { label: "Project stack (THE RANGE)", href: "/#range" },
       { label: "Research findings", href: "/#research" },
@@ -54,7 +54,7 @@ export type RelatedLink = { href: string; title: string; text: string };
 
 const R: Record<string, RelatedLink> = {
   about: { href: "/about", title: "About Shreyansh Kumar Singh", text: "Who he is, key facts, career timeline and the roles he's open to." },
-  projects: { href: "/projects", title: "AI & full-stack projects", text: "Eleven case studies: a founder-led botanical storefront, a global parcel tracker, RAG for banking, an AI pentest agent, multi-agent QA, a 3D museum and more." },
+  projects: { href: "/projects", title: "AI & full-stack projects", text: "Thirteen case studies: an offline Windows voice companion, a Three.js photography exhibition, a botanical storefront, a global parcel tracker, RAG for banking, an AI pentest agent and more." },
   experience: { href: "/experience", title: "Experience at RamanByte", text: "Production ASP.NET Core, SQL Server, Angular and Flutter work since January 2023." },
   skills: { href: "/skills", title: "Skills", text: "Applied AI, back end, front end, data, mobile, 3D, security — each linked to real work." },
   notes: { href: "/notes", title: "Technical notes", text: "Short answers to engineering questions, first-hand from systems he built." },
